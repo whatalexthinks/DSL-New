@@ -12,16 +12,14 @@ export function AboutCard() {
   const activeBox = "bg-black/[0.04] border border-black/25 shadow-sm"
 
   return (
-    <div className="h-full w-full overflow-hidden bg-white flex items-center">
-      <div className="mx-auto w-full max-w-[1200px] grid grid-cols-1 md:grid-cols-2 items-start gap-10 md:gap-24 px-[4vw] py-8 md:py-10 my-auto">
+    <div className="h-full w-full overflow-hidden bg-white flex items-center justify-center">
+      <div className="mx-auto w-full max-w-[1400px] grid grid-cols-1 md:grid-cols-2 items-center gap-10 md:gap-32 px-[4vw] py-8 md:py-10">
         {/* Left column */}
-        <div className="flex flex-col justify-start order-2 md:order-1">
+        <div className="flex flex-col justify-center order-2 md:order-1">
           <div className="space-y-3 md:space-y-4">
             <h1 className="text-[clamp(20px,5vw,36px)] font-semibold text-black tracking-tight font-serif">Digital Studio Labs /</h1>
             <p className="text-[12px] md:text-[13px] text-black leading-relaxed font-mono/relaxed">
-              Digital Studio Labs is a venture studio specializing in automation and data visualization, web and mobile
-              app development, artificial intelligence, machine learning, computer vision, and cutting-edge technology
-              solutions that transform how businesses operate and scale.
+              Digital Studio Labs designs and delivers custom software, automation, and AI systems, anchored in rigorous research and development. Our team pairs product strategy and UX with senior full‑stack engineering, applied machine learning, computer vision, and data engineering to turn ambiguous problem statements into dependable products.
             </p>
           </div>
           <div className="space-y-2 md:space-y-3 mt-5">
@@ -39,10 +37,10 @@ export function AboutCard() {
                   <div className="flex justify-between items-start">
                     <h3 className="font-semibold text-black font-mono text-[12px] md:text-[13px]">
                       {[
-                        "AI-Powered Business Automation",
-                        "Real-Time Data Visualization Platform",
-                        "Computer Vision for Quality Control",
-                        "Cross-Platform Mobile Solutions",
+                        "Domain-Aware RAG Systems",
+                        "Multimodal Media Pipelines",
+                        "Computer Vision Analytics",
+                        "Workflow Automation & Orchestration",
                       ][idx]}
                     </h3>
                     <span className="text-gray-500 font-mono text-[10px] md:text-[11px]">
@@ -51,10 +49,10 @@ export function AboutCard() {
                   </div>
                   <p className="text-gray-700 leading-relaxed font-mono text-[11px] md:text-[12px]">
                     {[
-                      "Intelligent automation systems that streamline operations and reduce manual workflows by 80%.",
-                      "Interactive dashboards and analytics tools that transform complex data into actionable insights.",
-                      "Advanced CV systems that detect defects and anomalies with 99.5% accuracy, revolutionizing manufacturing quality assurance processes.",
-                      "Native iOS and Android applications with seamless user experiences and enterprise-grade security.",
+                      "Production-ready chat and retrieval systems with domain-specific knowledge bases, FAISS/Pinecone integration, and sub-second streaming responses.",
+                      "Real-time video/audio processing pipelines with custom ML models, optimized for <2s latency and scalable cloud deployment.",
+                      "Detection, tracking, and change analysis systems for manufacturing quality control, retail analytics, and automated monitoring.",
+                      "Agentic orchestration platforms that connect perception, reasoning, and action for end-to-end business process automation.",
                     ][idx]}
                   </p>
                 </div>
@@ -64,8 +62,8 @@ export function AboutCard() {
         </div>
 
         {/* Right column */}
-        <div className="flex items-start justify-start self-stretch order-1 md:order-2">
-          <div className="w-full max-w-[900px] h-full min-h-[360px] md:min-h-[560px] mt-0 md:mt-2">
+        <div className="flex items-center justify-center order-1 md:order-2">
+          <div className="w-full max-w-[600px] h-auto scale-[1.35]">
             <InteractiveScatterPlot />
           </div>
         </div>

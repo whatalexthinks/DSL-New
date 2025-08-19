@@ -4,7 +4,7 @@ import ScrollSnapManager from "@/components/ScrollSnapManager";
 
 export const metadata: Metadata = {
   title: "Digital Studio Labs",
-  description: "San Francisco-based venture studio investing in the creator economy",
+  description: "R&D team designing custom software, automation, and AI systems with rigorous methodology and measurable business impact",
 };
 
 export default function RootLayout({

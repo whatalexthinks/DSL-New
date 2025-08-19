@@ -125,10 +125,10 @@ export default function CompaniesPage() {
   const [currentSectionIndex, setCurrentSectionIndex] = useState(0);
   
   const sections = [
-    { id: 'portfolio', title: 'Portfolio Companies' },
-    { id: 'emerging-tech', title: 'Emerging Tech' },
-    { id: 'creator-tools', title: 'Creator Tools' },
-    { id: 'innovation-labs', title: 'Innovation Labs' }
+    { id: 'client-solutions', title: 'Client Solutions' },
+    { id: 'ai-systems', title: 'AI Systems' },
+    { id: 'automation-tools', title: 'Automation Tools' },
+    { id: 'technical-capabilities', title: 'Technical Capabilities' }
   ];
 
   // Scroll to section based on hash on page load
@@ -254,8 +254,8 @@ export default function CompaniesPage() {
         </motion.button>
       </div>
 
-      {/* Section 1: Portfolio Companies Detail - Great Gatsby Art Deco */}
-      <section id="portfolio" className="section-container bg-black">
+      {/* Section 1: Client Solutions Detail - Great Gatsby Art Deco */}
+      <section id="client-solutions" className="section-container bg-black">
         <div className="relative w-full h-full py-[4rem] px-[4vw] flex flex-col justify-center overflow-hidden">
           
           {/* Art Deco Background Elements */}
@@ -365,10 +365,10 @@ export default function CompaniesPage() {
               viewport={{ once: true }}
             >
               <h2 className="text-[clamp(64px,10vw,180px)] font-light text-white leading-[0.8] tracking-[0.2em] mb-6">
-                PORTFOLIO
+                CLIENT
               </h2>
               <h2 className="text-[clamp(64px,10vw,180px)] font-light text-[#D4AF37] leading-[0.8] tracking-[0.2em] mb-8">
-                COMPANIES
+                SOLUTIONS
               </h2>
               
               {/* Elegant Art Deco Divider */}
@@ -390,14 +390,14 @@ export default function CompaniesPage() {
               viewport={{ once: true }}
             >
               <p className="text-[clamp(22px,3vw,38px)] font-light text-white/90 leading-[1.4] tracking-[0.02em] mb-8">
-                Building and investing in innovative startups
+                Custom software, automation, and AI systems
               </p>
               <p className="text-[clamp(22px,3vw,38px)] font-light text-white/90 leading-[1.4] tracking-[0.02em]">
-                that are reshaping industries and creating the future of technology.
+                that deliver measurable business impact for forward-thinking organizations.
               </p>
             </motion.div>
 
-            {/* Art Deco Investment Philosophy */}
+            {/* Art Deco Methodology */}
             <motion.div
               className="grid grid-cols-3 gap-12 mb-16 max-w-[700px]"
               initial={{ opacity: 0, y: 40 }}
@@ -412,8 +412,8 @@ export default function CompaniesPage() {
                     <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-[#D4AF37] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                   </div>
                 </div>
-                <h3 className="text-[18px] font-medium text-white mb-3 tracking-[0.15em]">VISION</h3>
-                <p className="text-[13px] text-white/70 leading-[1.6] tracking-wide">Revolutionary ideas</p>
+                <h3 className="text-[18px] font-medium text-white mb-3 tracking-[0.15em]">DISCOVERY</h3>
+                <p className="text-[13px] text-white/70 leading-[1.6] tracking-wide">Technical spikes & risk assessment</p>
               </div>
               
               <div className="text-center group">
@@ -423,8 +423,8 @@ export default function CompaniesPage() {
                     <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-[#D4AF37] rotate-45 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                   </div>
                 </div>
-                <h3 className="text-[18px] font-medium text-white mb-3 tracking-[0.15em]">GROWTH</h3>
-                <p className="text-[13px] text-white/70 leading-[1.6] tracking-wide">Exponential scaling</p>
+                <h3 className="text-[18px] font-medium text-white mb-3 tracking-[0.15em]">EXECUTION</h3>
+                <p className="text-[13px] text-white/70 leading-[1.6] tracking-wide">Prototype, instrument, evaluate</p>
               </div>
               
               <div className="text-center group">
@@ -435,8 +435,8 @@ export default function CompaniesPage() {
                     <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-4 h-8 bg-[#D4AF37] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                   </div>
                 </div>
-                <h3 className="text-[18px] font-medium text-white mb-3 tracking-[0.15em]">IMPACT</h3>
-                <p className="text-[13px] text-white/70 leading-[1.6] tracking-wide">Global transformation</p>
+                <h3 className="text-[18px] font-medium text-white mb-3 tracking-[0.15em]">DELIVERY</h3>
+                <p className="text-[13px] text-white/70 leading-[1.6] tracking-wide">Documented, tested, measurable</p>
               </div>
             </motion.div>
 
@@ -454,7 +454,7 @@ export default function CompaniesPage() {
                 <div className="w-12 h-[1px] bg-[#D4AF37]"></div>
               </div>
               <p className="text-[12px] font-light text-white/60 tracking-[0.25em] uppercase">
-                Explore Our Ventures
+                Explore Our Capabilities
               </p>
               <div className="flex items-center space-x-4 mt-4">
                 <div className="w-12 h-[1px] bg-[#D4AF37]"></div>
@@ -484,8 +484,8 @@ export default function CompaniesPage() {
         </div>
       </section>
 
-      {/* Section 2: Emerging Tech Detail - Contemporary Gallery Aesthetic */}
-      <section id="emerging-tech" className="section-container bg-[#f5f5f5]">
+      {/* Section 2: AI Systems Detail - Contemporary Gallery Aesthetic */}
+      <section id="ai-systems" className="section-container bg-[#f5f5f5]">
         <div className="relative w-full h-full py-0 px-0 flex flex-col justify-center overflow-hidden">
           
           {/* Large Artistic Hero Image */}
@@ -531,20 +531,20 @@ export default function CompaniesPage() {
             >
               <div className="mb-6">
                 <h2 className="text-[clamp(72px,12vw,200px)] font-black text-white leading-[0.75] tracking-[-0.06em] mb-0">
-                  EMERGING
+                  AI
                 </h2>
                 <h2 className="text-[clamp(72px,12vw,200px)] font-black text-white leading-[0.75] tracking-[-0.06em] opacity-80">
-                  TECH
+                  SYSTEMS
                 </h2>
               </div>
               
               {/* Exhibition-style Label */}
               <div className="bg-white/95 backdrop-blur-sm p-6 max-w-[400px] shadow-2xl">
                 <p className="text-[11px] font-medium text-black/60 uppercase tracking-[0.15em] mb-3">
-                  Research Initiative — 2024
+                  Production Systems — 2024
                 </p>
                 <p className="text-[15px] text-black leading-[1.6] font-light mb-4">
-                  Exploring cutting-edge technologies like AI, blockchain, and quantum computing to unlock new possibilities.
+                  Domain-aware RAG systems, multimodal pipelines, and intelligent agents deployed with sub-second latency and measurable performance.
                 </p>
                 <div className="w-8 h-[1px] bg-black/30"></div>
               </div>
@@ -561,7 +561,7 @@ export default function CompaniesPage() {
               <div className="bg-black/80 backdrop-blur-md p-8 text-white">
                 <div className="w-12 h-[2px] bg-white/60 mb-6"></div>
                 <blockquote className="text-[18px] font-light leading-[1.5] italic mb-6">
-                  "The future belongs to those who understand emerging technologies not as separate innovations, but as interconnected forces reshaping reality."
+                  "Our method is empirical: establish a baseline, prototype, instrument, evaluate, and iterate. Every AI system includes concise documentation, tests, and metrics."
                 </blockquote>
                 <div className="text-[12px] font-medium text-white/70 uppercase tracking-[0.1em]">
                   Digital Studio Labs
@@ -615,10 +615,10 @@ export default function CompaniesPage() {
                   Focus Areas
                 </h3>
                 <div className="space-y-3">
-                  <div className="text-[12px] text-white/80 leading-[1.5]">Artificial Intelligence</div>
-                  <div className="text-[12px] text-white/80 leading-[1.5]">Blockchain Technology</div>
-                  <div className="text-[12px] text-white/80 leading-[1.5]">Quantum Computing</div>
-                  <div className="text-[12px] text-white/80 leading-[1.5]">Neural Networks</div>
+                  <div className="text-[12px] text-white/80 leading-[1.5]">RAG & Retrieval Systems</div>
+                  <div className="text-[12px] text-white/80 leading-[1.5]">Multimodal Pipelines</div>
+                  <div className="text-[12px] text-white/80 leading-[1.5]">Agentic Workflows</div>
+                  <div className="text-[12px] text-white/80 leading-[1.5]">LLM Fine-tuning</div>
                 </div>
               </div>
             </motion.div>
@@ -644,8 +644,8 @@ export default function CompaniesPage() {
         </div>
       </section>
 
-      {/* Section 3: Creator Tools Detail - Modern Minimalist */}
-      <section id="creator-tools" className="section-container bg-[#fafafa]">
+      {/* Section 3: Automation Tools Detail - Modern Minimalist */}
+      <section id="automation-tools" className="section-container bg-[#fafafa]">
         <div className="relative w-full h-full py-[4rem] px-[4vw] flex flex-col justify-center overflow-hidden">
           
           {/* Modern Geometric Background */}
@@ -717,7 +717,7 @@ export default function CompaniesPage() {
               viewport={{ once: true }}
             >
               <h2 className="text-[clamp(64px,10vw,160px)] font-extralight text-black leading-[0.8] tracking-[-0.04em] mb-2">
-                Creator
+                Automation
               </h2>
               <h2 className="text-[clamp(64px,10vw,160px)] font-extralight text-black leading-[0.8] tracking-[-0.04em] mb-8">
                 Tools
@@ -736,7 +736,7 @@ export default function CompaniesPage() {
               viewport={{ once: true }}
             >
               <p className="text-[clamp(18px,2.2vw,28px)] font-light text-black/80 leading-[1.6] tracking-[-0.01em]">
-                Developing platforms and tools that empower creators to build, monetize, and scale their creative endeavors.
+                Workflow automation and agentic orchestration that removes busywork and connects perception, reasoning, and action for end-to-end business processes.
               </p>
             </motion.div>
 
@@ -752,24 +752,24 @@ export default function CompaniesPage() {
                 <div className="w-12 h-12 border border-black/20 mb-4 group-hover:border-black transition-colors duration-300 relative overflow-hidden">
                   <div className="absolute inset-0 bg-black/5 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
                 </div>
-                <h4 className="text-[14px] font-medium text-black tracking-[0.05em] mb-2 uppercase">Build</h4>
-                <p className="text-[12px] text-black/60 leading-[1.4]">Platform development</p>
+                <h4 className="text-[14px] font-medium text-black tracking-[0.05em] mb-2 uppercase">Scraping</h4>
+                <p className="text-[12px] text-black/60 leading-[1.4]">Data acquisition & enrichment</p>
               </div>
               
               <div className="group">
                 <div className="w-12 h-12 border border-black/20 mb-4 group-hover:border-black transition-colors duration-300 relative overflow-hidden">
                   <div className="absolute inset-0 bg-black/5 translate-x-full group-hover:translate-x-0 transition-transform duration-300"></div>
                 </div>
-                <h4 className="text-[14px] font-medium text-black tracking-[0.05em] mb-2 uppercase">Monetize</h4>
-                <p className="text-[12px] text-black/60 leading-[1.4]">Revenue optimization</p>
+                <h4 className="text-[14px] font-medium text-black tracking-[0.05em] mb-2 uppercase">ETL</h4>
+                <p className="text-[12px] text-black/60 leading-[1.4]">Pipeline orchestration</p>
               </div>
               
               <div className="group">
                 <div className="w-12 h-12 border border-black/20 mb-4 group-hover:border-black transition-colors duration-300 relative overflow-hidden">
                   <div className="absolute inset-0 bg-black/5 translate-y-[-100%] group-hover:translate-y-0 transition-transform duration-300"></div>
                 </div>
-                <h4 className="text-[14px] font-medium text-black tracking-[0.05em] mb-2 uppercase">Scale</h4>
-                <p className="text-[12px] text-black/60 leading-[1.4]">Growth acceleration</p>
+                <h4 className="text-[14px] font-medium text-black tracking-[0.05em] mb-2 uppercase">Agents</h4>
+                <p className="text-[12px] text-black/60 leading-[1.4]">Intelligent orchestration</p>
               </div>
             </motion.div>
 
@@ -814,8 +814,8 @@ export default function CompaniesPage() {
         </div>
       </section>
 
-      {/* Section 4: Innovation Labs Detail - Art Deco Style */}
-      <section id="innovation-labs" className="section-container bg-black">
+      {/* Section 4: Technical Capabilities Detail - Art Deco Style */}
+      <section id="technical-capabilities" className="section-container bg-black">
         <div className="relative w-full h-full py-[4rem] px-[4vw] flex flex-col justify-center overflow-hidden">
           
           {/* Art Deco Background Elements */}
@@ -885,10 +885,10 @@ export default function CompaniesPage() {
               viewport={{ once: true }}
             >
               <h2 className="text-[clamp(56px,9vw,140px)] font-light text-white leading-[0.85] tracking-[0.25em] mb-6">
-                INNOVATION
+                TECHNICAL
               </h2>
               <h2 className="text-[clamp(56px,9vw,140px)] font-light text-[#D4AF37] leading-[0.85] tracking-[0.25em] mb-8">
-                LABS
+                CAPABILITIES
               </h2>
               
               {/* Art Deco Dividers */}
@@ -908,10 +908,10 @@ export default function CompaniesPage() {
               viewport={{ once: true }}
             >
               <p className="text-[clamp(20px,2.8vw,36px)] font-light text-white/90 leading-[1.4] tracking-wide mb-6">
-                Experimental projects and research initiatives
+                Full-stack development, cloud infrastructure, and observability
               </p>
               <p className="text-[clamp(20px,2.8vw,36px)] font-light text-white/90 leading-[1.4] tracking-wide">
-                that push the boundaries of what's possible in technology.
+                with CI/CD, Dockerized services, and robust auth/RBAC on portable stacks.
               </p>
             </motion.div>
 
@@ -927,16 +927,16 @@ export default function CompaniesPage() {
                 <div className="w-16 h-16 border-2 border-white mx-auto mb-4 group-hover:border-[#D4AF37] transition-colors duration-500 relative">
                   <div className="absolute inset-2 bg-[#D4AF37] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                 </div>
-                <h4 className="text-[16px] font-medium text-white tracking-[0.15em] mb-2">RESEARCH</h4>
-                <p className="text-[12px] text-white/70 tracking-wide">Breakthrough discoveries</p>
+                <h4 className="text-[16px] font-medium text-white tracking-[0.15em] mb-2">FRONTEND</h4>
+                <p className="text-[12px] text-white/70 tracking-wide">Next.js, TypeScript, React</p>
               </div>
               
               <div className="text-center group">
                 <div className="w-16 h-16 border-2 border-white mx-auto mb-4 rotate-45 group-hover:border-[#D4AF37] transition-colors duration-500 relative">
                   <div className="absolute inset-2 bg-[#D4AF37] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                 </div>
-                <h4 className="text-[16px] font-medium text-white tracking-[0.15em] mb-2">INNOVATION</h4>
-                <p className="text-[12px] text-white/70 tracking-wide">Future technologies</p>
+                <h4 className="text-[16px] font-medium text-white tracking-[0.15em] mb-2">BACKEND</h4>
+                <p className="text-[12px] text-white/70 tracking-wide">FastAPI, Node, PostgreSQL</p>
               </div>
               
               <div className="text-center group">
@@ -944,8 +944,8 @@ export default function CompaniesPage() {
                   <div className="w-12 h-12 border-2 border-white absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 group-hover:border-[#D4AF37] transition-colors duration-500"></div>
                   <div className="absolute inset-1 bg-[#D4AF37] opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
                 </div>
-                <h4 className="text-[16px] font-medium text-white tracking-[0.15em] mb-2">IMPACT</h4>
-                <p className="text-[12px] text-white/70 tracking-wide">Global transformation</p>
+                <h4 className="text-[16px] font-medium text-white tracking-[0.15em] mb-2">INFRASTRUCTURE</h4>
+                <p className="text-[12px] text-white/70 tracking-wide">AWS, Docker, CI/CD</p>
               </div>
             </motion.div>
 

@@ -1108,21 +1108,20 @@ export default function Home() {
           {/* Main Headline - positioned exactly like reference */}
           <div className="absolute left-[4vw] top-[70px]">
             <h1 className="text-[clamp(38px,5.0vw,105px)] font-light leading-[1.1] text-black max-w-[65vw]">
-              We believe in the<br />
-              value of what can&apos;t<br />
-              be measured.
+              We turn ambiguous<br />
+              problems into<br />
+              dependable products.
             </h1>
           </div>
 
           {/* Body Text Paragraph - positioned exactly like reference */}
           <div className="absolute right-[4vw] top-[390px] w-[min(380px,35vw)]">
             <p className="text-[15px] font-normal leading-[1.65] text-black opacity-90">
-              Digital Studio Labs is a San Francisco-based venture studio that 
-              invests in founders and builds companies in the creator economy. 
-              We believe in the value of what can&apos;t be measured: traits like 
-              creativity, authenticity, and community. We are builders, dreamers, 
-              artists & engineers with a shared vision of the future that is driven by 
-              creators and innovation.
+              Digital Studio Labs is an R&D team that designs and delivers custom software, 
+              automation, and AI systems. We run focused discovery and technical spikes to surface risk, 
+              then commit to execution plans that optimize for clarity, velocity, and measurable business impact. 
+              Our method is empirical: establish a baseline, prototype, instrument, evaluate, and iterate. 
+              Every build includes concise documentation, tests, and metrics on an open, portable stack.
             </p>
           </div>
 
@@ -1145,9 +1144,9 @@ export default function Home() {
           {/* Our Team content centered with title above */}
           <div className="absolute inset-0 flex flex-col items-center justify-center px-[4vw]">
             <div className="w-full max-w-[1100px] flex flex-col items-start">
-              <div className="w-[520px] text-left -ml-2 mt-2">
+              <div className="w-[520px] text-left ml-0 mt-2">
                 <TextSplit
-                  className="text-[clamp(36px,4.5vw,64px)] font-light leading-[1] tracking-tight"
+                  className="text-[clamp(40px,5vw,72px)] font-light leading-[1] tracking-tight"
                   topClassName="text-white"
                   bottomClassName="text-white"
                   maxMove={100}
@@ -1156,7 +1155,7 @@ export default function Home() {
                   THE TEAM
                 </TextSplit>
               </div>
-              <div className="mt-0">
+              <div className="mt-[-0.5rem]">
                 <HoverSliderDemo />
               </div>
             </div>
@@ -1174,10 +1173,27 @@ export default function Home() {
 
 
 
-      {/* Section 4: Dynamic Content (cleared for redesign) */}
+      {/* Section 4: Dynamic Content with Spline */}
       <section id="about" className="section-container">
         <div className="relative w-full h-full bg-black">
-          {/* Content cleared - ready for redesign */}
+          {/* Left half - Spline component */}
+          <div className="absolute left-0 top-0 w-1/2 h-full flex items-center justify-center p-8">
+            <div className="w-full h-[80%] max-w-[600px] max-h-[600px]">
+              <iframe 
+                src='https://my.spline.design/ascending-tzMlmzIDX9etWCNCNgp0i3ah/' 
+                frameBorder='0' 
+                width='100%' 
+                height='100%'
+                className="w-full h-full rounded-lg"
+                title="Interactive 3D Spline Animation"
+              />
+            </div>
+          </div>
+          
+          {/* Right half - available for additional content */}
+          <div className="absolute right-0 top-0 w-1/2 h-full bg-black">
+            {/* Content can be added here later */}
+          </div>
         </div>
       </section>
 
@@ -1208,16 +1224,10 @@ export default function Home() {
               </div>
 
               {/* Supporting Text */}
-              <div className="space-y-[2rem] max-w-[320px] md:space-y-[2rem] md:max-w-[320px] sm:space-y-[1.5rem] sm:max-w-[100%] xs:space-y-[1rem] xs:max-w-[100%]">
+              <div className="space-y-[2rem] max-w-[320px] md:space-y-[2rem] md:max-w-[320px] sm:space-y-[1.5rem] sm:max-w-[100%] xs:space-y-[1rem] xs:space-y-[1rem]">
                 <p className="text-[16px] font-light text-black/80 leading-[1.6] md:text-[16px] sm:text-[15px] xs:text-[14px]">
-                  Ready to build something extraordinary? We partner with visionary founders 
-                  and companies to create digital experiences that redefine what&apos;s possible.
-                </p>
-                
-                <p className="text-[16px] font-light text-black/80 leading-[1.6] md:text-[16px] sm:text-[15px] xs:text-[14px]">
-                  From startups to Fortune 500 enterprises, we bring together strategic 
-                  thinking, cutting-edge technology, and exceptional design to transform 
-                  ambitious ideas into reality.
+                  Ready to build something extraordinary? We create custom software, automation, and AI systems 
+                  that deliver measurable business impact for forward-thinking organizations.
                 </p>
                 
                 <div className="space-y-[1rem] md:space-y-[1rem] sm:space-y-[0.75rem] xs:space-y-[0.5rem]">
@@ -1367,7 +1377,7 @@ export default function Home() {
               transition={{ duration: 0.8, delay: 0.5 }}
               viewport={{ once: true }}
             >
-              Ready to transform your vision into reality? Join us in building the future of the creator economy.
+              Ready to transform your vision into reality? Let us help you build custom software, automation, and AI systems that deliver measurable business impact.
             </motion.p>
           </motion.div>
 
@@ -1396,7 +1406,8 @@ export default function Home() {
                       Digital Studio Labs
                     </h3>
                     <p className="text-[14px] font-light text-white/70 leading-[1.5] max-w-[420px]">
-                      We believe in the power of creativity and innovation to transform industries and inspire meaningful change in the creator economy.
+                      We design and deliver custom software, automation, and AI systems with rigorous R&D methodology. 
+                      Security, privacy, and reliability are designed in from day one.
                     </p>
                   </div>
 
@@ -1420,7 +1431,7 @@ export default function Home() {
                       </motion.button>
                 </div>
                     <p className="text-[12px] font-light text-white/50">
-                      Get insights on innovation, design trends, and creator economy updates.
+                      Get insights on AI systems, automation, and technical innovation updates.
                     </p>
               </div>
                 </div>
@@ -1442,11 +1453,11 @@ export default function Home() {
                     </h3>
                     <div className="space-y-[1.2rem]">
                       {[
-                        { name: "Web Development", href: "/web-development" },
-                        { name: "Mobile Applications", href: "/mobile-apps" },
-                        { name: "UI/UX Design", href: "/design" },
-                        { name: "Digital Strategy", href: "/strategy" },
-                        { name: "Brand Identity", href: "/branding" }
+                        { name: "Custom Software Development", href: "/custom-software" },
+                        { name: "AI & Machine Learning Systems", href: "/ai-ml" },
+                        { name: "Computer Vision Analytics", href: "/computer-vision" },
+                        { name: "Workflow Automation", href: "/automation" },
+                        { name: "Data Engineering & ETL", href: "/data-engineering" }
                       ].map((item, index) => (
                         <motion.a 
                           key={index}
@@ -1475,11 +1486,11 @@ export default function Home() {
                     </h3>
                     <div className="space-y-[1.2rem]">
                       {[
-                        { name: "Startups", href: "/startups" },
-                        { name: "Enterprise", href: "/enterprise" },
-                        { name: "SaaS Products", href: "/saas" },
-                        { name: "E-commerce", href: "/ecommerce" },
-                        { name: "Fintech", href: "/fintech" }
+                        { name: "Internal Tools", href: "/internal-tools" },
+                        { name: "Customer Applications", href: "/customer-apps" },
+                        { name: "Data & ETL Pipelines", href: "/data-pipelines" },
+                        { name: "Intelligent Agents", href: "/intelligent-agents" },
+                        { name: "Analytics Dashboards", href: "/analytics" }
                       ].map((item, index) => (
                         <motion.a 
                           key={index}

@@ -78,8 +78,8 @@ export function InteractiveScatterPlot() {
     const ctx = canvas.getContext("2d")
     if (!ctx) return
 
-    canvas.width = 900
-    canvas.height = 500
+    canvas.width = 1300
+    canvas.height = 700
 
     const animate = () => {
       ctx.fillStyle = "#ffffff"
@@ -169,10 +169,10 @@ export function InteractiveScatterPlot() {
       ctx.textAlign = "center"
       ctx.fillText("Historical | Forecast", separatorX, chartTop - 10)
 
-      const cycleDuration = 20000
-      const growDuration = 15000
-      const holdDuration = 3000
-      const resetDuration = 2000
+      const cycleDuration = 40000
+      const growDuration = 30000
+      const holdDuration = 6000
+      const resetDuration = 4000
 
       const cycleTime = Date.now() % cycleDuration
       let maxTime = 0
@@ -351,20 +351,20 @@ export function InteractiveScatterPlot() {
 
   return (
     <div className="relative bg-white">
-      <div className="p-4">
+      <div className="p-4 max-w-[1300px] mx-auto">
         <canvas
           ref={canvasRef}
           className="block mx-auto"
-          style={{ width: "100%", height: "auto", maxWidth: "900px", maxHeight: "500px" }}
+          style={{ width: "100%", height: "auto", maxWidth: "1300px", maxHeight: "700px" }}
         />
       </div>
-      <div className="px-6 py-4">
-        <p className="text-sm font-mono text-gray-800 mb-2">Complete Data Visualization</p>
-        <p className="text-sm font-mono text-gray-600 leading-relaxed mb-3">
+      <div className="px-6 py-3 max-w-[1300px] mx-auto">
+        <p className="text-[10px] md:text-[11px] font-mono text-gray-800 mb-1">Complete Data Visualization</p>
+        <p className="text-[10px] md:text-[11px] font-mono text-gray-600 leading-relaxed mb-2">
           Watch as the complete time series unfolds with confidence intervals, showing both historical data and
           AI-generated forecasts growing together in one smooth animation.
         </p>
-        <div className="flex items-center gap-4 text-xs font-mono text-gray-500">
+        <div className="flex items-center gap-3 text-[9px] md:text-[10px] font-mono text-gray-500">
           <span>• Main Forecast</span>
           <span>• Upper Confidence</span>
           <span>• Lower Confidence</span>
