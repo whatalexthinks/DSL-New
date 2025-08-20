@@ -1108,9 +1108,9 @@ export default function Home() {
           {/* Main Headline - positioned exactly like reference */}
           <div className="absolute left-[4vw] top-[70px]">
             <h1 className="text-[clamp(38px,5.0vw,105px)] font-light leading-[1.1] text-black max-w-[65vw]">
-              We turn ambiguous<br />
-              problems into<br />
-              dependable products.
+              We believe in the<br />
+              value of what can&apos;t<br />
+              be measured.
             </h1>
           </div>
 
@@ -1118,9 +1118,7 @@ export default function Home() {
           <div className="absolute right-[4vw] top-[390px] w-[min(380px,35vw)]">
             <p className="text-[15px] font-normal leading-[1.65] text-black opacity-90">
               Digital Studio Labs is an R&D team that designs and delivers custom software, 
-              automation, and AI systems. We run focused discovery and technical spikes to surface risk, 
-              then commit to execution plans that optimize for clarity, velocity, and measurable business impact. 
-              Our method is empirical: establish a baseline, prototype, instrument, evaluate, and iterate. 
+              automation, and AI systems. Our method is empirical: establish a baseline, prototype, instrument, evaluate, and iterate. 
               Every build includes concise documentation, tests, and metrics on an open, portable stack.
             </p>
           </div>
@@ -1128,38 +1126,28 @@ export default function Home() {
           {/* Navigation - positioned exactly like reference */}
           <nav className="absolute left-[4vw] bottom-[80px]">
             <ul className="space-y-[8px]">
-              <li><a href="#home" className="text-[15px] font-normal text-black hover:opacity-70 transition-opacity">Home</a></li>
-              <li><a href="#companies" className="text-[15px] font-normal text-black hover:opacity-70 transition-opacity">Companies</a></li>
-              <li><a href="#about" className="text-[15px] font-normal text-black hover:opacity-70 transition-opacity">About</a></li>
-              <li><a href="#contact" className="text-[15px] font-normal text-black hover:opacity-70 transition-opacity">Contact</a></li>
+              <li><a href="#home" className="text-[15px] font-normal text-black hover:opacity-70 transition-opacity scroll-smooth">Home</a></li>
+              <li><a href="#about-overview" className="text-[15px] font-normal text-black hover:opacity-70 transition-opacity scroll-smooth">Team</a></li>
+              <li><a href="#companies" className="text-[15px] font-normal text-black hover:opacity-70 transition-opacity scroll-smooth">Solutions</a></li>
+              <li><a href="#about" className="text-[15px] font-normal text-black hover:opacity-70 transition-opacity scroll-smooth">Experience</a></li>
+              <li><a href="#contact" className="text-[15px] font-normal text-black hover:opacity-70 transition-opacity scroll-smooth">Contact</a></li>
             </ul>
           </nav>
 
         </div>
       </section>
 
-      {/* Section 2: Our Team (moved from white section) */}
-      <section id="about-overview" className="section-container">
-        <div className="relative w-full h-full bg-black">
-          {/* Our Team content centered with title above */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center px-[4vw]">
-            <div className="w-full max-w-[1100px] flex flex-col items-start">
-              <div className="w-[520px] text-left ml-0 mt-2">
-                <TextSplit
-                  className="text-[clamp(40px,5vw,72px)] font-light leading-[1] tracking-tight"
-                  topClassName="text-white"
-                  bottomClassName="text-white"
-                  maxMove={100}
-                  falloff={0.2}
-                >
-                  THE TEAM
-                </TextSplit>
-              </div>
-              <div className="mt-[-0.5rem]">
-                <HoverSliderDemo />
-              </div>
-            </div>
-          </div>
+      {/* Section 2: Dynamic Content with Spline */}
+      <section id="about" className="section-container">
+        <div className="relative w-full h-full bg-black overflow-hidden">
+          <iframe 
+            src='https://my.spline.design/ascending-L8NDwJMQdHu4YYXUdRMN8ldm/' 
+            frameBorder='0' 
+            className="absolute inset-0 w-full h-full object-cover"
+            style={{ width: '100%', height: '100%', border: 'none' }}
+            title="Interactive 3D Spline Animation"
+            loading="lazy"
+          />
         </div>
       </section>
 
@@ -1173,26 +1161,27 @@ export default function Home() {
 
 
 
-      {/* Section 4: Dynamic Content with Spline */}
-      <section id="about" className="section-container">
+      {/* Section 4: Our Team (moved from white section) */}
+      <section id="about-overview" className="section-container">
         <div className="relative w-full h-full bg-black">
-          {/* Left half - Spline component */}
-          <div className="absolute left-0 top-0 w-1/2 h-full flex items-center justify-center p-8">
-            <div className="w-full h-[80%] max-w-[600px] max-h-[600px]">
-              <iframe 
-                src='https://my.spline.design/ascending-tzMlmzIDX9etWCNCNgp0i3ah/' 
-                frameBorder='0' 
-                width='100%' 
-                height='100%'
-                className="w-full h-full rounded-lg"
-                title="Interactive 3D Spline Animation"
-              />
-            </div>
+          {/* Small tech specs flag in top left with split effect */}
+          <div className="absolute left-[4vw] top-[4rem] z-30">
+            <TextSplit
+              className="text-[clamp(14px,1.8vw,24px)] font-mono text-white/70 tracking-wide"
+              topClassName="text-white/70"
+              bottomClassName="text-white/70"
+              maxMove={50}
+              falloff={0.3}
+            >
+              \Team
+            </TextSplit>
           </div>
           
-          {/* Right half - available for additional content */}
-          <div className="absolute right-0 top-0 w-1/2 h-full bg-black">
-            {/* Content can be added here later */}
+          {/* Our Team content centered */}
+          <div className="absolute inset-0 flex items-center justify-center px-[4vw]">
+            <div className="w-full max-w-[1100px]">
+              <HoverSliderDemo />
+            </div>
           </div>
         </div>
       </section>
@@ -1246,8 +1235,8 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Dynamic Image Mosaic - Extending to section edges */}
-          <div className="absolute left-[45vw] top-0 bottom-0 w-[550px] z-10 overflow-hidden lg:left-[45vw] lg:w-[550px] md:left-[42vw] md:w-[480px] md:top-0 md:bottom-0 sm:left-[38vw] sm:w-[400px] sm:top-0 sm:bottom-0 xs:hidden"
+          {/* Dynamic Image Mosaic - Moved higher up in the section */}
+          <div className="absolute left-[45vw] top-[-8rem] bottom-0 w-[550px] z-10 overflow-hidden lg:left-[45vw] lg:w-[550px] md:left-[42vw] md:w-[480px] md:top-[-6rem] md:bottom-0 sm:left-[38vw] sm:w-[400px] sm:top-[-4rem] sm:bottom-0 xs:hidden"
                style={{backgroundColor: 'transparent'}}>
             <ImageMosaic className="w-full h-full" />
           </div>

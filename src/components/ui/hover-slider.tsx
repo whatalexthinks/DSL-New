@@ -181,32 +181,28 @@ const TEAM_MEMBERS = [
 	{
 		id: "alexander",
 		name: "Alexander Permut",
-		role: "Co-Founder & CEO",
-		focus: "GTM, Brand, Clients",
+		description: "Bridging brand strategy with client success",
 		imageUrl:
 			"https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Alex-permut.jpg-f8TTuTdb5lbA8bTwFiNGOFcWMBSo9k.jpeg",
 	},
 	{
 		id: "brian",
 		name: "Brian Permut",
-		role: "Co-Founder & CTO",
-		focus: "Full-Stack, Automation & AI",
+		description: "Engineer of scalable software and automation",
 		imageUrl:
 			"https://hebbkx1anhila5yf.public.blob.vercel-storage.com/brian-permut.jpg-HB695ikHYz645dZqtn0vurNvNcsG9k.jpeg",
 	},
 	{
 		id: "sanket",
 		name: "Sanket Deshpande",
-		role: "Founding ML Engineer",
-		focus: "LLMs, Multimodal, Systems",
+		description: "Translating ML research into production systems",
 		imageUrl:
 			"https://hebbkx1anhila5yf.public.blob.vercel-storage.com/SanketTeamPhoto.jpg-pB1HDpMGETMMprJvwkt2ZAJUuW5DlZ.jpeg",
 	},
 	{
 		id: "salim",
 		name: "Salim Masmoudi",
-		role: "Senior AI Engineer",
-		focus: "Computer Vision & Agents",
+		description: "Merging vision, intelligence, and automation at scale",
 		imageUrl:
 			"https://hebbkx1anhila5yf.public.blob.vercel-storage.com/SalimTeamPhoto.jpg-psNIqhVj7nwZ77Kkx6SFZul39i6Bsk.jpeg",
 	},
@@ -214,9 +210,9 @@ const TEAM_MEMBERS = [
 
 export function HoverSliderDemo() {
 	return (
-		<HoverSlider className="min-h-[70vh] place-content-center p-6 md:px-12 bg-transparent text-white">
-			<div className="grid grid-cols-1 md:grid-cols-[520px_1fr] items-center gap-8 md:gap-16">
-				<div className="flex flex-col space-y-4 md:space-y-6 order-2 md:order-1 items-start md:items-start">
+		<HoverSlider className="w-full h-full flex items-center justify-center p-6 md:px-12 bg-transparent text-white">
+			<div className="grid grid-cols-1 md:grid-cols-[520px_1fr] items-center gap-8 md:gap-16 max-w-[1100px] mx-auto">
+				<div className="flex flex-col justify-center space-y-4 md:space-y-6 order-2 md:order-1 items-start md:items-start">
 					{TEAM_MEMBERS.map((member, index) => (
 						<motion.div
 							key={member.name}
@@ -263,39 +259,13 @@ export function HoverSliderDemo() {
 											opacity: { duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] },
 										}}
 									>
-										{member.role.split("").map((char, charIndex) => (
+										{member.description.split("").map((char, charIndex) => (
 											<motion.span
 												key={charIndex}
 												initial={{ opacity: 0, y: 3 }}
 												animate={context?.activeSlide === index ? { opacity: 1, y: 0 } : { opacity: 0, y: 3 }}
 												transition={{
 													delay: charIndex * 0.008,
-													duration: 0.25,
-													ease: [0.25, 0.46, 0.45, 0.94],
-												}}
-											>
-											{char}
-											</motion.span>
-										))}
-										<motion.span
-											className="mx-1"
-											initial={{ opacity: 0, scale: 0.8 }}
-											animate={context?.activeSlide === index ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.8 }}
-											transition={{
-												delay: member.role.length * 0.008,
-												duration: 0.2,
-												ease: [0.25, 0.46, 0.45, 0.94],
-											}}
-										>
-											•
-										</motion.span>
-										{member.focus.split("").map((char, charIndex) => (
-											<motion.span
-												key={charIndex + member.role.length}
-												initial={{ opacity: 0, y: 3 }}
-												animate={context?.activeSlide === index ? { opacity: 1, y: 0 } : { opacity: 0, y: 3 }}
-												transition={{
-													delay: (charIndex + member.role.length + 2) * 0.008,
 													duration: 0.25,
 													ease: [0.25, 0.46, 0.45, 0.94],
 												}}
