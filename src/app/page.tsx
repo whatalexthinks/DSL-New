@@ -1124,36 +1124,114 @@ export default function Home() {
           </div>
 
           {/* Navigation - positioned exactly like reference */}
-          <nav className="absolute left-[4vw] bottom-[80px]">
+          <nav className="absolute left-[4vw] bottom-[100px]">
             <ul className="space-y-[8px]">
-              <li><a href="#home" className="text-[15px] font-normal text-black hover:opacity-70 transition-opacity scroll-smooth">Home</a></li>
-              <li><a href="#about-overview" className="text-[15px] font-normal text-black hover:opacity-70 transition-opacity scroll-smooth">Team</a></li>
-              <li><a href="#companies" className="text-[15px] font-normal text-black hover:opacity-70 transition-opacity scroll-smooth">Solutions</a></li>
-              <li><a href="#about" className="text-[15px] font-normal text-black hover:opacity-70 transition-opacity scroll-smooth">Experience</a></li>
-              <li><a href="#contact" className="text-[15px] font-normal text-black hover:opacity-70 transition-opacity scroll-smooth">Contact</a></li>
+              <li><a href="#about-overview" className="text-[15px] font-normal text-black hover:underline hover:opacity-80 transition-all scroll-smooth underline-offset-2">Team</a></li>
+              <li><a href="#companies" className="text-[15px] font-normal text-black hover:underline hover:opacity-80 transition-all scroll-smooth underline-offset-2">Solutions</a></li>
+              <li><a href="#about" className="text-[15px] font-normal text-black hover:underline hover:opacity-80 transition-all scroll-smooth underline-offset-2">Experience</a></li>
+              <li><a href="#contact" className="text-[15px] font-normal text-black hover:underline hover:opacity-80 transition-all scroll-smooth underline-offset-2">Contact</a></li>
             </ul>
           </nav>
 
         </div>
       </section>
 
-      {/* Section 2: Dynamic Content with Spline */}
+      {/* Section 2: About Section */}
       <section id="about" className="section-container">
-        <div className="relative w-full h-full bg-black overflow-hidden">
-          <iframe 
-            src='https://my.spline.design/ascending-L8NDwJMQdHu4YYXUdRMN8ldm/' 
-            frameBorder='0' 
-            className="absolute inset-0 w-full h-full object-cover"
-            style={{ width: '100%', height: '100%', border: 'none' }}
-            title="Interactive 3D Spline Animation"
-            loading="lazy"
-          />
+        <div className="relative w-full h-full bg-black">
+          {/* \about label in top left corner */}
+          <div className="absolute left-[4vw] top-[4rem] z-30">
+            <TextSplit
+              className="text-[clamp(14px,1.8vw,24px)] font-mono text-white/70 tracking-wide"
+              topClassName="text-white/70"
+              bottomClassName="text-white/70"
+              maxMove={50}
+              falloff={0.3}
+            >
+              \about
+            </TextSplit>
+          </div>
+
+          {/* Main content area - exact match to reference screenshot */}
+          <div className="absolute inset-0 flex flex-col">
+            
+            {/* Top section - Black background with centered text (60% height) */}
+            <div className="h-[60%] bg-black flex items-center justify-center">
+              <div className="text-center px-[4vw]">
+                <p className="text-[clamp(14px,2vw,24px)] font-light text-white leading-[1.4] max-w-[800px]">
+                  At Digital Studio Labs, we focus on building strong connections that drive growth and 
+                  opportunity. Through rigorous engineering, we identify and develop solutions with the 
+                  potential for lasting success. By fostering key relationships and leveraging technical insights, we 
+                  maximize value and achieve sustainable results for our clients.
+                </p>
+              </div>
+            </div>
+
+            {/* Bottom section - Image and cards in a row (40% height) */}
+            <div className="h-[40%] flex">
+              
+              {/* Left - City image */}
+              <div className="w-[50%] h-full">
+                <Image
+                  src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1200&h=800"
+                  alt="Urban cityscape"
+                  width={1200}
+                  height={800}
+                  className="w-full h-full object-cover grayscale"
+                  priority
+                />
+              </div>
+
+              {/* Right - Two white cards with divider */}
+              <div className="w-[50%] h-full flex">
+                
+                {/* Left card - Technical Excellence */}
+                <div className="w-[50%] h-full bg-white hover:bg-gray-900 flex flex-col justify-center p-8 transition-all duration-300 group cursor-pointer">
+                  <div className="flex items-center space-x-3 mb-4">
+                    <div className="w-8 h-[1px] bg-black group-hover:bg-white transition-colors duration-300"></div>
+                    <h3 className="text-[16px] font-medium text-black group-hover:text-white transition-colors duration-300">Technical Excellence</h3>
+                  </div>
+                  <p className="text-[13px] font-light text-black/80 group-hover:text-white/90 leading-[1.6] transition-colors duration-300">
+                    We engineer solutions across diverse domains to generate measurable impact and create lasting value.
+                  </p>
+                </div>
+
+                {/* Vertical divider line */}
+                <div className="w-[0.5px] h-full bg-gray-300"></div>
+
+                {/* Right card - Research & Development */}
+                <div className="w-[50%] h-full bg-white hover:bg-gray-900 flex flex-col justify-center p-8 transition-all duration-300 group cursor-pointer">
+                  <div className="flex items-center space-x-3 mb-4">
+                    <div className="w-8 h-[1px] bg-black group-hover:bg-white transition-colors duration-300"></div>
+                    <h3 className="text-[16px] font-medium text-black group-hover:text-white transition-colors duration-300">Research & Development</h3>
+                  </div>
+                  <p className="text-[13px] font-light text-black/80 group-hover:text-white/90 leading-[1.6] transition-colors duration-300">
+                    We prototype, instrument, and iterate with empirical methodology to deliver sustainable business outcomes.
+                  </p>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
         </div>
       </section>
 
       {/* Section 3: About Us content card */}
       <section id="companies" className="section-container">
         <div className="relative w-full h-full bg-white">
+          {/* \work label in top left corner */}
+          <div className="absolute left-[4vw] top-[4rem] z-30">
+            <TextSplit
+              className="text-[clamp(14px,1.8vw,24px)] font-mono text-black/70 tracking-wide"
+              topClassName="text-black/70"
+              bottomClassName="text-black/70"
+              maxMove={50}
+              falloff={0.3}
+            >
+              \work
+            </TextSplit>
+          </div>
           <AboutCard />
         </div>
       </section>
@@ -1173,7 +1251,7 @@ export default function Home() {
               maxMove={50}
               falloff={0.3}
             >
-              \Team
+              \team
             </TextSplit>
           </div>
           

@@ -13,11 +13,11 @@ export function AboutCard() {
 
   return (
     <div className="h-full w-full overflow-hidden bg-white flex items-center justify-center">
-      <div className="mx-auto w-full max-w-[1400px] grid grid-cols-1 md:grid-cols-2 items-center gap-10 md:gap-32 px-[4vw] py-8 md:py-10">
+      <div className="mx-auto w-full max-w-[1400px] grid grid-cols-1 md:grid-cols-2 items-center gap-10 md:gap-32 px-[4vw] py-12 md:py-16 mt-8">
         {/* Left column */}
         <div className="flex flex-col justify-center order-2 md:order-1">
           <div className="space-y-3 md:space-y-4">
-            <h1 className="text-[clamp(20px,5vw,36px)] font-semibold text-black tracking-tight font-serif">Digital Studio Labs /</h1>
+            <h1 className="text-[clamp(20px,5vw,36px)] font-semibold text-black tracking-tight font-serif">Digital Studio Labs</h1>
             <p className="text-[12px] md:text-[13px] text-black leading-relaxed font-mono/relaxed">
               Digital Studio Labs is a venture studio specializing in automation and data visualization, web and mobile
               app development, artificial intelligence, machine learning, computer vision, and cutting-edge technology
