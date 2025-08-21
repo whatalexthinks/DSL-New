@@ -1256,7 +1256,7 @@ export default function Home() {
           </div>
           
           {/* Our Team content centered */}
-          <div className="absolute inset-0 flex items-center justify-center px-[4vw]">
+          <div className="absolute inset-0 flex items-center justify-center px-[4vw] pt-[8rem]">
             <div className="w-full max-w-[1100px]">
               <HoverSliderDemo />
             </div>
@@ -1268,6 +1268,19 @@ export default function Home() {
       {/* Section 5: Contact/Partnership */}
       <section id="contact" className="section-container bg-white">
         <div className="relative w-full h-full py-[4rem] px-[4vw] flex flex-col">
+          
+          {/* \contact label in top left corner */}
+          <div className="absolute left-[4vw] top-[4rem] z-30">
+            <TextSplit
+              className="text-[clamp(14px,1.8vw,24px)] font-mono text-black/70 tracking-wide"
+              topClassName="text-black/70"
+              bottomClassName="text-black/70"
+              maxMove={50}
+              falloff={0.3}
+            >
+              \contact
+            </TextSplit>
+          </div>
           
           {/* D/S/L Stacked Letters - Bottom Right with tighter spacing */}
           <div className="absolute right-[3rem] bottom-[3rem] flex flex-col items-center gap-[0.75rem] z-20 md:right-[3rem] md:bottom-[3rem] sm:right-[2rem] sm:bottom-[2rem] xs:right-[1rem] xs:bottom-[1rem]">
