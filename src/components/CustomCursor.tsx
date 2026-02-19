@@ -1,15 +1,15 @@
 "use client";
 
-import React, { useEffect, useState, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { motion, useMotionValue } from "framer-motion";
 
 export default function CustomCursor() {
   const x = useMotionValue(-100);
   const y = useMotionValue(-100);
-  // Use MotionValue for color to avoid React re-renders on every mouse move
   const ringColor = useMotionValue<string>("#ffffff");
-
-  // Store last known mouse position so we can recalc colour on scroll without movement
+  
+  // Throttle refs
+  const lastUpdateRef = useRef(0);
   const lastPos = useRef({ x: -100, y: -100 });
 
   // ---------- Color helpers
@@ -25,8 +25,11 @@ export default function CustomCursor() {
   // Detect if we're over readable text; return its color if found
   const getTextColorAtPoint = (clientX: number, clientY: number): string | null => {
     let el = document.elementFromPoint(clientX, clientY) as HTMLElement | null;
-    const textTags = new Set(["SPAN","P","A","H1","H2","H3","H4","H5","H6","LI","EM","STRONG","SMALL","LABEL","DIV"]) ;
-    while (el && el !== document.documentElement) {
+    const textTags = new Set(["SPAN","P","A","H1","H2","H3","H4","H5","H6","LI","EM","STRONG","SMALL","LABEL","DIV"]);
+    
+    // Limit depth to prevent hanging
+    let depth = 0;
+    while (el && el !== document.documentElement && depth < 5) {
       const style = window.getComputedStyle(el);
       const hasText = textTags.has(el.tagName) && el.textContent?.trim();
       if (hasText) {
@@ -35,6 +38,7 @@ export default function CustomCursor() {
         if (rgb) return color;
       }
       el = el.parentElement;
+      depth++;
     }
     return null;
   };
@@ -43,12 +47,14 @@ export default function CustomCursor() {
   const isLightBackground = (clientX: number, clientY: number): boolean => {
     let el = document.elementFromPoint(clientX, clientY) as HTMLElement | null;
     let bgColor = "";
-
-    while (el && el !== document.documentElement) {
+    
+    let depth = 0;
+    while (el && el !== document.documentElement && depth < 5) {
       const style = window.getComputedStyle(el);
       bgColor = style.backgroundColor;
       if (bgColor && bgColor !== "rgba(0, 0, 0, 0)" && bgColor !== "transparent") break;
       el = el.parentElement;
+      depth++;
     }
     if (!bgColor || bgColor === "rgba(0, 0, 0, 0)" || bgColor === "transparent") {
       bgColor = window.getComputedStyle(document.body).backgroundColor;
@@ -63,38 +69,43 @@ export default function CustomCursor() {
   };
 
   const updateRingColour = (clientX: number, clientY: number) => {
-    // Sample center + four directions to better catch thin text glyphs
-    const offsets = [
-      [0,0],[6,0],[-6,0],[0,6],[0,-6]
-    ];
+    // Throttle to every 50ms
+    const now = Date.now();
+    if (now - lastUpdateRef.current < 50) return;
+    lastUpdateRef.current = now;
+
+    // Sample center only for performance (removed 4-point sampling)
+    const textColor = getTextColorAtPoint(clientX, clientY);
     let decidedColor: string | null = null;
-    for (const [dx,dy] of offsets) {
-      const tx = clientX + dx;
-      const ty = clientY + dy;
-      const textColor = getTextColorAtPoint(tx, ty);
-      if (textColor) {
-        const rgb = parseRgb(textColor);
-        if (rgb) {
-          const [r,g,b] = rgb;
-          const brightness = getBrightnessFromRgb(r,g,b);
-          decidedColor = brightness < 0.5 ? "#ffffff" : "#000000"; // invert text
-          break;
-        }
+
+    if (textColor) {
+      const rgb = parseRgb(textColor);
+      if (rgb) {
+        const [r,g,b] = rgb;
+        const brightness = getBrightnessFromRgb(r,g,b);
+        decidedColor = brightness < 0.5 ? "#ffffff" : "#000000"; // invert text
       }
     }
+    
     if (!decidedColor) {
       const shouldBeBlack = isLightBackground(clientX, clientY);
       decidedColor = shouldBeBlack ? "#000000" : "#ffffff";
     }
-    ringColor.set(decidedColor);
+    
+    // Only update if changed to avoid unnecessary work (though motion value handles equality check)
+    if (ringColor.get() !== decidedColor) {
+      ringColor.set(decidedColor);
+    }
   };
 
   useEffect(() => {
     const handleMove = (e: MouseEvent) => {
       lastPos.current = { x: e.clientX, y: e.clientY };
-      // Immediate position and color updates for zero lag
+      // Immediate position updates for zero lag
       x.set(e.clientX - 16);
       y.set(e.clientY - 16);
+      
+      // Throttled color update
       updateRingColour(e.clientX, e.clientY);
     };
 
@@ -113,17 +124,16 @@ export default function CustomCursor() {
       window.removeEventListener("resize", handleScrollOrResize);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []); // run once – we manage updates manually
+  }, []);
 
   return (
     <motion.div
-      className="fixed left-0 top-0 pointer-events-none z-[9999] w-8 h-8 rounded-full border-4"
+      className="fixed left-0 top-0 pointer-events-none z-[9999] w-8 h-8 rounded-full border-2" // Reduced border width
       style={{
         x,
         y,
         borderColor: ringColor,
-        willChange: "transform,border-color",
-        // Kick in GPU compositing for ultra-smooth transforms
+        willChange: "transform, border-color",
         transform: "translateZ(0)"
       }}
       transition={{ duration: 0, ease: "linear" }}

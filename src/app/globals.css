@@ -33,11 +33,13 @@ body {
   cursor: auto;
 }
 
-/* Ensure native cursor never shows, even over interactive elements */
-/* Re-enable native cursor everywhere */
-html, body, *:hover, *:active, *:focus,
-a, button, [role="button"], input[type="button"], input[type="submit"], label, video, iframe {
-  cursor: auto !important;
+/* Scrollbar blue tint on scroll track */
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 0, 0, 0.3);
 }
 
 /* Enhanced smooth scrolling and snap behavior */
@@ -61,11 +63,11 @@ body {
   /* Enhanced mobile touch behavior */
   touch-action: pan-y; /* Allow vertical scrolling only */
   -webkit-touch-callout: none; /* Disable callout on long-press */
-  -webkit-user-select: none; /* Disable text selection for better UX */
-  -khtml-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
+  -webkit-user-select: auto;
+  -khtml-user-select: auto;
+  -moz-user-select: auto;
+  -ms-user-select: auto;
+  user-select: auto;
 }
 
 /* Perfect scroll snap container */
@@ -157,6 +159,7 @@ section {
 section#home,
 section#about,
 section#companies,
+section#about-overview,
 section#contact,
 section#footer {
   scroll-snap-align: start;
@@ -434,28 +437,17 @@ section.section-container {
   }
 }
 
-/* Enhanced scrollbar for better UX */
+/* Scrollbar sizing */
 ::-webkit-scrollbar {
   width: 6px;
 }
-
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(74, 144, 226, 0.3);
-  border-radius: 3px;
-  transition: background 0.3s ease;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(74, 144, 226, 0.6);
-}
-
-/* Smooth transitions for all elements */
-* {
-  transition: opacity 0.3s ease, transform 0.3s ease;
+/* Smooth transitions for interactive elements only */
+a, button, [role="button"] {
+  transition: opacity 0.3s ease, transform 0.3s ease, color 0.3s ease, background-color 0.3s ease;
 }
 
 /* Ensure proper viewport sizing */

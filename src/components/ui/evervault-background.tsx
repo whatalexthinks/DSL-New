@@ -1,8 +1,8 @@
 "use client"
 
 import { useMotionValue, useSpring } from "framer-motion"
-import { useState, useEffect } from "react"
-import { useMotionTemplate, motion, animate } from "framer-motion"
+import { useState, useEffect, useRef } from "react"
+import { useMotionTemplate, motion } from "framer-motion"
 
 // The specific binary string provided by the user
 const BINARY_MESSAGE =
@@ -12,33 +12,45 @@ const REPEAT_COUNT = 15
 export const EvervaultBackground = () => {
   const mouseX = useMotionValue(0)
   const mouseY = useMotionValue(0)
+  const containerRef = useRef<HTMLDivElement>(null)
+  const isVisibleRef = useRef(true)
 
-  // Spring to create more noticeable trailing effect for mask reveal
   const springConfig = { stiffness: 100, damping: 25, mass: 1.2 }
   const laggedMouseX = useSpring(mouseX, springConfig)
   const laggedMouseY = useSpring(mouseY, springConfig)
 
   const [backgroundText, setBackgroundText] = useState("")
   const [displayedText, setDisplayedText] = useState("")
+  const [isMounted, setIsMounted] = useState(false)
 
   useEffect(() => {
+    setIsMounted(true)
     const repeatedBinary = BINARY_MESSAGE.repeat(REPEAT_COUNT)
     setBackgroundText(repeatedBinary)
     setDisplayedText(repeatedBinary)
   }, [])
 
+  useEffect(() => {
+    const el = containerRef.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => { isVisibleRef.current = entry.isIntersecting },
+      { threshold: 0.1 }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
 
-  // Continuous shift of characters to simulate stack push
   useEffect(() => {
     if (!backgroundText) return
     const interval = setInterval(() => {
+      if (!isVisibleRef.current) return
       setDisplayedText(prev => {
         if (!prev) return prev
         const firstChar = prev.charAt(0)
-        // move first char to end to create left shift
         return prev.slice(1) + firstChar
       })
-    }, 40) // speed of shift, adjust as needed
+    }, 40)
     return () => clearInterval(interval)
   }, [backgroundText])
 
@@ -53,11 +65,11 @@ export const EvervaultBackground = () => {
   }, [])
 
   return (
-    <div className="absolute inset-0 bg-[#F8F9FA] overflow-hidden">
+    <div ref={containerRef} className="absolute inset-0 bg-[#F8F9FA] overflow-hidden">
       <div
         className="group/card w-full h-full relative overflow-hidden bg-[#F8F9FA]"
       >
-        <BackgroundPattern mouseX={laggedMouseX} mouseY={laggedMouseY} backgroundText={displayedText} />
+        {isMounted && <BackgroundPattern mouseX={laggedMouseX} mouseY={laggedMouseY} backgroundText={displayedText} />}
       </div>
     </div>
   )
@@ -70,80 +82,29 @@ interface BackgroundPatternProps {
 }
 
 export function BackgroundPattern({ mouseX, mouseY, backgroundText }: BackgroundPatternProps) {
-  const baseFrequency = useMotionValue(0.01)
-  const scale = useMotionValue(40)
-  const blur = useMotionValue(0)
-
-  useEffect(() => {
-    const freqAnimation = animate(baseFrequency, [0.01, 0.05, 0.01], {
-      duration: 10,
-      repeat: Number.POSITIVE_INFINITY,
-      ease: "linear",
-    })
-
-    const scaleAnimation = animate(scale, [40, 70, 40], {
-      duration: 5,
-      repeat: Number.POSITIVE_INFINITY,
-      ease: "easeInOut",
-    })
-
-    const blurAnimation = animate(blur, [0, 3.5, 0], {
-      duration: 4,
-      repeat: Number.POSITIVE_INFINITY,
-      ease: "easeInOut",
-    })
-
-    return () => {
-      freqAnimation.stop()
-      scaleAnimation.stop()
-      blurAnimation.stop()
-    }
-  }, [baseFrequency, scale, blur])
-
-  const animatedBaseFrequency = useMotionTemplate`${baseFrequency} ${baseFrequency}`
-  const animatedScale = useMotionTemplate`${scale}`
-  const animatedBlur = useMotionTemplate`${blur}`
-  const maskImage = useMotionTemplate`radial-gradient(200px at ${mouseX}px ${mouseY}px, transparent 0%, black 100%)`
+  // Reduced radius for smaller reveal
+  const maskImage = useMotionTemplate`radial-gradient(120px at ${mouseX}px ${mouseY}px, transparent 0%, black 100%)`
 
   return (
     <div className="pointer-events-none">
-      {/* Base background layer with clean white */}
+      {/* Base background layer */}
       <div className="absolute inset-0 bg-[#F8F9FA]"></div>
       
-      {/* Binary text layer with continuous horizontal scroll */}
-      <motion.div
-        className="absolute inset-0"
-        style={{ filter: "url(#water-warp)" }}
-      >
-        <p className="absolute inset-0 text-xs h-full w-full break-all whitespace-pre-wrap text-gray-300 opacity-60 font-mono font-normal leading-3 overflow-hidden">
+      {/* Binary text layer - clean, no distortion, much lighter text for subtle effect */}
+      <div className="absolute inset-0">
+        <p className="absolute inset-0 text-xs h-full w-full break-all whitespace-pre-wrap text-black/[0.08] font-mono font-normal leading-3 overflow-hidden">
           {backgroundText}
         </p>
-      </motion.div>
+      </div>
 
-      {/* White overlay that hides everything by default. The mask reveals the text underneath. */}
+      {/* White overlay that hides text by default. The mask creates a hole to reveal text. */}
       <motion.div
-        className="absolute inset-0 bg-[#F8F9FA] pointer-events-none transition-opacity duration-200"
+        className="absolute inset-0 bg-[#F8F9FA] pointer-events-none"
         style={{
           maskImage,
           WebkitMaskImage: maskImage,
         }}
       />
-
-      {/* SVG filter definition for water warping and lens distortion */}
-      <svg className="absolute w-0 h-0">
-        <filter id="water-warp">
-          <feTurbulence type="fractalNoise" baseFrequency={animatedBaseFrequency} numOctaves="1" result="noise" />
-          <feDisplacementMap
-            in="SourceGraphic"
-            in2="noise"
-            scale={animatedScale}
-            xChannelSelector="R"
-            yChannelSelector="G"
-            result="displaced"
-          />
-          <feGaussianBlur in="displaced" stdDeviation={animatedBlur} result="blurred" />
-        </filter>
-      </svg>
     </div>
   )
 }

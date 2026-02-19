@@ -1,9 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useMotionTemplate } from 'framer-motion';
 import { EvervaultBackground } from '@/components/ui/evervault-background';
-import { DynamicFrameLayout } from '@/components/ui/dynamic-frame-layout';
 import { HoverSliderDemo } from '@/components/ui/hover-slider';
 import Image from 'next/image';
 import { AboutCard } from '@/components/about-card';
@@ -20,7 +19,7 @@ function ScoreboardHeader({ letters, className = "" }: { letters: string[], clas
   const allLetters = words.join(" ").split("")
   
   const [displayText, setDisplayText] = useState([...allLetters])
-  const animationRef = React.useRef<{ [key: string]: NodeJS.Timeout }>({})
+  const animationRef = useRef<{ [key: string]: NodeJS.Timeout }>({})
 
   const startAnimation = () => {
     // Clear any existing animations
@@ -84,9 +83,14 @@ function ScoreboardHeader({ letters, className = "" }: { letters: string[], clas
     startAnimation()
   }
 
+  useEffect(() => {
+    const timer = setTimeout(() => startAnimation(), 600);
+    return () => clearTimeout(timer);
+  }, []);
+
   return (
     <div 
-      className={`h-[100px] flex justify-between items-center px-[4vw] bg-transparent cursor-pointer relative z-20 ${className}`}
+      className={`h-[80px] flex justify-between items-center px-[4vw] bg-transparent cursor-pointer relative z-20 ${className}`}
       onMouseEnter={handleMouseEnter}
     >
       {displayText.map((char, index) => {
@@ -100,13 +104,10 @@ function ScoreboardHeader({ letters, className = "" }: { letters: string[], clas
           <span 
             key={index}
             className={`
-              text-[clamp(14px,1.0vw,22px)] text-black transition-all duration-300
-              text-center hover:scale-110 hover:font-medium
-              ${isFirstLetter ? 'font-medium' : 'font-light'}
+              text-[clamp(12px,0.95vw,20px)] text-black/90 transition-all duration-300
+              text-center
+              ${isFirstLetter ? 'font-normal' : 'font-extralight'}
             `}
-            style={{
-              animation: `fadeInScale 0.6s ease-out ${index * 0.05}s both`
-            }}
           >
             {char}
           </span>
@@ -196,53 +197,45 @@ const ProximityGradientText: React.FC<ProximityGradientTextProps> = ({
   proximityRadius = 400, // Larger detection radius
 }) => {
   const containerRef = React.useRef<HTMLDivElement>(null);
-  const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
-  const [isInProximity, setIsInProximity] = useState(false);
-  const [proximityFactor, setProximityFactor] = useState(0);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const opacity = useMotionValue(0);
 
   React.useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      setCursorPos({ x: e.clientX, y: e.clientY });
-      
       if (containerRef.current) {
-        // Get fresh bounds each time for accuracy
         const rect = containerRef.current.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        mouseX.set(x);
+        mouseY.set(y);
+        
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
         
         const distance = Math.sqrt(
-          Math.pow(e.clientX - centerX, 2) + Math.pow(e.clientY - centerY, 2)
+          Math.pow(x - centerX, 2) + Math.pow(y - centerY, 2)
         );
         
-        const isClose = distance < proximityRadius;
-        
-        setIsInProximity(isClose);
-        
-        if (isClose) {
-          // Calculate proximity factor (0 = far, 1 = very close)
-          const factor = Math.max(0, 1 - (distance / proximityRadius));
-          setProximityFactor(factor);
+        if (distance < proximityRadius) {
+          opacity.set(1);
         } else {
-          setProximityFactor(0);
+          opacity.set(0);
         }
       }
     };
 
     window.addEventListener('mousemove', handleMouseMove);
     return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, [proximityRadius]);
+  }, [proximityRadius, mouseX, mouseY, opacity]);
 
-  // Enhanced mask radius calculation with better scaling and bounds checking
-  const maskRadius = Math.max(150, Math.min(proximityRadius * proximityFactor * 1.2, 300));
+  const maskImage = useMotionTemplate`radial-gradient(circle ${300}px at ${mouseX}px ${mouseY}px, black 0%, black 50%, transparent 80%)`;
   
   const gradientStyle = {
     backgroundImage: `linear-gradient(45deg, ${colors.join(", ")}, ${colors[0]})`,
     backgroundSize: "400% 400%",
   };
-
-  // Calculate mask position with fresh bounds
-  const maskX = containerRef.current ? cursorPos.x - containerRef.current.getBoundingClientRect().left : 0;
-  const maskY = containerRef.current ? cursorPos.y - containerRef.current.getBoundingClientRect().top : 0;
 
   return (
     <div ref={containerRef} className={cn("relative w-full h-full", className)}>
@@ -255,11 +248,9 @@ const ProximityGradientText: React.FC<ProximityGradientTextProps> = ({
       <motion.div
         className="absolute inset-0 z-30 pointer-events-none"
         style={{
-          WebkitMask: `radial-gradient(circle ${maskRadius}px at ${maskX}px ${maskY}px, black 0%, black 50%, transparent 80%)`,
-          mask: `radial-gradient(circle ${maskRadius}px at ${maskX}px ${maskY}px, black 0%, black 50%, transparent 80%)`,
-        }}
-        animate={{
-          opacity: isInProximity ? 1 : 0,
+          WebkitMask: maskImage,
+          mask: maskImage,
+          opacity: opacity
         }}
         transition={{
           duration: 0.3,
@@ -295,15 +286,7 @@ const ProximityGradientText: React.FC<ProximityGradientTextProps> = ({
       
       {/* Subtle always-on gradient effect for better visibility */}
       <motion.div
-        className="absolute inset-0 z-20 pointer-events-none opacity-20"
-        initial={false}
-        animate={{
-          opacity: isInProximity ? 0 : 0.1,
-        }}
-        transition={{
-          duration: 0.5,
-          ease: "easeOut"
-        }}
+        className="absolute inset-0 z-20 pointer-events-none opacity-10"
       >
         <motion.h2
           className="text-[clamp(48px,6vw,80px)] font-light leading-[1.0] tracking-tighter text-left text-transparent"
@@ -345,51 +328,48 @@ interface DSLLetterProps {
 
 const DSLLetter: React.FC<DSLLetterProps> = ({ letter }) => {
   const containerRef = React.useRef<HTMLDivElement>(null);
-  const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
-  const [isInProximity, setIsInProximity] = useState(false);
-  const [proximityFactor, setProximityFactor] = useState(0);
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const opacity = useMotionValue(0);
 
   const proximityRadius = 200;
   const colors = ["#3b82f6", "#ec4899", "#fbbf24", "#3b82f6"];
 
   React.useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
-      setCursorPos({ x: e.clientX, y: e.clientY });
-      
       if (containerRef.current) {
         const rect = containerRef.current.getBoundingClientRect();
-        const centerX = rect.left + rect.width / 2;
-        const centerY = rect.top + rect.height / 2;
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        mouseX.set(x);
+        mouseY.set(y);
+        
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
         
         const distance = Math.sqrt(
-          Math.pow(e.clientX - centerX, 2) + Math.pow(e.clientY - centerY, 2)
+          Math.pow(x - centerX, 2) + Math.pow(y - centerY, 2)
         );
         
-        const isClose = distance < proximityRadius;
-        setIsInProximity(isClose);
-        
-        if (isClose) {
-          const factor = Math.max(0, 1 - (distance / proximityRadius));
-          setProximityFactor(factor);
+        if (distance < proximityRadius) {
+          opacity.set(1);
         } else {
-          setProximityFactor(0);
+          opacity.set(0);
         }
       }
     };
 
     window.addEventListener('mousemove', handleMouseMove);
     return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, [proximityRadius]);
+  }, [proximityRadius, mouseX, mouseY, opacity]);
 
-  const maskRadius = Math.max(150, Math.min(proximityRadius * proximityFactor * 1.2, 300));
+  const maskImage = useMotionTemplate`radial-gradient(circle ${300}px at ${mouseX}px ${mouseY}px, black 0%, black 50%, transparent 80%)`;
   
   const gradientStyle = {
     backgroundImage: `linear-gradient(45deg, ${colors.join(", ")}, ${colors[0]})`,
     backgroundSize: "400% 400%",
   };
-
-  const maskX = containerRef.current ? cursorPos.x - containerRef.current.getBoundingClientRect().left : 0;
-  const maskY = containerRef.current ? cursorPos.y - containerRef.current.getBoundingClientRect().top : 0;
 
   return (
     <div ref={containerRef} className="relative text-[clamp(48px,5vw,72px)] font-light leading-none">
@@ -402,11 +382,9 @@ const DSLLetter: React.FC<DSLLetterProps> = ({ letter }) => {
       <motion.div
         className="absolute inset-0 z-30 pointer-events-none"
         style={{
-          WebkitMask: `radial-gradient(circle ${maskRadius}px at ${maskX}px ${maskY}px, black 0%, black 50%, transparent 80%)`,
-          mask: `radial-gradient(circle ${maskRadius}px at ${maskX}px ${maskY}px, black 0%, black 50%, transparent 80%)`,
-        }}
-        animate={{
-          opacity: isInProximity ? 1 : 0,
+          WebkitMask: maskImage,
+          mask: maskImage,
+          opacity: opacity
         }}
         transition={{
           duration: 0.3,
@@ -442,15 +420,7 @@ const DSLLetter: React.FC<DSLLetterProps> = ({ letter }) => {
       
       {/* Subtle always-on gradient effect for better visibility */}
       <motion.div
-        className="absolute inset-0 z-20 pointer-events-none opacity-20"
-        initial={false}
-        animate={{
-          opacity: isInProximity ? 0 : 0.1,
-        }}
-        transition={{
-          duration: 0.5,
-          ease: "easeOut"
-        }}
+        className="absolute inset-0 z-20 pointer-events-none opacity-10"
       >
         <motion.span
           className="block text-[clamp(48px,5vw,72px)] font-light leading-none text-transparent"
@@ -483,120 +453,90 @@ const DSLLetter: React.FC<DSLLetterProps> = ({ letter }) => {
 };
 
 const DESIGN_IMAGES = [
-  // Left column images (8 total, 3 portrait)
   {
-    src: "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&h=600",
-    alt: "Modern architecture",
-    aspectRatio: "aspect-[4/3]", // landscape
+    src: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=800&h=600",
+    alt: "Code on screen",
+    aspectRatio: "aspect-[4/3]",
     width: 800,
     height: 600,
   },
   {
-    src: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=600&h=800",
-    alt: "Interior design",
-    aspectRatio: "aspect-[3/4]", // portrait
+    src: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&h=800",
+    alt: "Digital network",
+    aspectRatio: "aspect-[3/4]",
     width: 600,
     height: 800,
   },
   {
-    src: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&h=450",
-    alt: "Minimalist design",
-    aspectRatio: "aspect-[16/9]", // landscape
+    src: "https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?auto=format&fit=crop&w=800&h=450",
+    alt: "Data visualization",
+    aspectRatio: "aspect-[16/9]",
     width: 800,
     height: 450,
   },
   {
-    src: "https://images.unsplash.com/photo-1586473219010-2ffc57b0d282?auto=format&fit=crop&w=600&h=800",
-    alt: "Product design",
-    aspectRatio: "aspect-[3/4]", // portrait
+    src: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=600&h=800",
+    alt: "Developer workspace",
+    aspectRatio: "aspect-[3/4]",
     width: 600,
     height: 800,
   },
   {
-    src: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?auto=format&fit=crop&w=800&h=600",
-    alt: "Graphic design",
-    aspectRatio: "aspect-[4/3]", // landscape
+    src: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&h=600",
+    alt: "Circuit board abstract",
+    aspectRatio: "aspect-[4/3]",
     width: 800,
     height: 600,
   },
   {
-    src: "https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=600&h=800",
-    alt: "UI design",
-    aspectRatio: "aspect-[3/4]", // portrait
+    src: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&h=800",
+    alt: "Matrix data",
+    aspectRatio: "aspect-[3/4]",
     width: 600,
     height: 800,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&h=480",
-    alt: "Brand design",
-    aspectRatio: "aspect-[5/3]", // landscape
-    width: 800,
-    height: 480,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&h=600",
-    alt: "Web design",
-    aspectRatio: "aspect-[4/3]", // landscape
-    width: 800,
-    height: 600,
   },
 ];
 
 const RIGHT_COLUMN_IMAGES = [
-  // Right column images (8 total, 2 portrait)
   {
-    src: "https://images.unsplash.com/photo-1542744173-05336fcc7ad4?auto=format&fit=crop&w=800&h=450",
-    alt: "Creative workspace",
-    aspectRatio: "aspect-[16/9]", // landscape
+    src: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&h=450",
+    alt: "Server infrastructure",
+    aspectRatio: "aspect-[16/9]",
     width: 800,
     height: 450,
   },
   {
-    src: "https://images.unsplash.com/photo-1542744173-b6894b6b5d8d?auto=format&fit=crop&w=600&h=800",
-    alt: "Design tools",
-    aspectRatio: "aspect-[3/4]", // portrait
+    src: "https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=600&h=800",
+    alt: "AI neural concept",
+    aspectRatio: "aspect-[3/4]",
     width: 600,
     height: 800,
   },
   {
-    src: "https://images.unsplash.com/photo-1542744094-3a31f272c490?auto=format&fit=crop&w=800&h=600",
-    alt: "Typography",
-    aspectRatio: "aspect-[4/3]", // landscape
+    src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&h=600",
+    alt: "Analytics dashboard",
+    aspectRatio: "aspect-[4/3]",
     width: 800,
     height: 600,
   },
   {
-    src: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=600&h=800",
-    alt: "Color palette",
-    aspectRatio: "aspect-[3/4]", // portrait
+    src: "https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=600&h=800",
+    alt: "Minimal workspace",
+    aspectRatio: "aspect-[3/4]",
     width: 600,
     height: 800,
   },
   {
-    src: "https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04?auto=format&fit=crop&w=800&h=480",
-    alt: "Digital art",
-    aspectRatio: "aspect-[5/3]", // landscape
+    src: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&h=480",
+    alt: "Team collaboration",
+    aspectRatio: "aspect-[5/3]",
     width: 800,
     height: 480,
   },
   {
-    src: "https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=800&h=600",
-    alt: "Design process",
-    aspectRatio: "aspect-[4/3]", // landscape
-    width: 800,
-    height: 600,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1600607687920-4f2c19665e92?auto=format&fit=crop&w=800&h=450",
-    alt: "Creative concept",
-    aspectRatio: "aspect-[16/9]", // landscape
-    width: 800,
-    height: 450,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?auto=format&fit=crop&w=800&h=600",
-    alt: "Design inspiration",
-    aspectRatio: "aspect-[4/3]", // landscape
+    src: "https://images.unsplash.com/photo-1563986768609-322da13575f2?auto=format&fit=crop&w=800&h=600",
+    alt: "Technology abstract",
+    aspectRatio: "aspect-[4/3]",
     width: 800,
     height: 600,
   },
@@ -664,22 +604,19 @@ const ImageMosaic: React.FC<ImageMosaicProps> = ({ className }) => {
               <motion.div
                 key={`left-${index}`}
                 className={cn(
-                  "relative overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300",
+                  "relative overflow-hidden rounded-lg",
                   image.aspectRatio,
                   "w-full flex-shrink-0"
                 )}
-                whileHover={{ scale: 1.02 }}
-                transition={{ duration: 0.3 }}
               >
                 <Image
                   src={image.src}
                   alt={image.alt}
                   width={image.width}
                   height={image.height}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-700"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300" />
               </motion.div>
             ))}
           </motion.div>
@@ -694,27 +631,23 @@ const ImageMosaic: React.FC<ImageMosaicProps> = ({ className }) => {
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 0.2 }}
           >
-            {/* Triple images for smoother infinite scroll */}
             {[...RIGHT_COLUMN_IMAGES, ...RIGHT_COLUMN_IMAGES, ...RIGHT_COLUMN_IMAGES].map((image, index) => (
               <motion.div
                 key={`right-${index}`}
                 className={cn(
-                  "relative overflow-hidden rounded-xl shadow-lg hover:shadow-xl transition-shadow duration-300",
+                  "relative overflow-hidden rounded-lg",
                   image.aspectRatio,
                   "w-full flex-shrink-0"
                 )}
-                whileHover={{ scale: 1.02 }}
-                transition={{ duration: 0.3 }}
               >
                 <Image
                   src={image.src}
                   alt={image.alt}
                   width={image.width}
                   height={image.height}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-cover grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition-all duration-700"
                   loading="lazy"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300" />
               </motion.div>
             ))}
           </motion.div>
@@ -888,117 +821,6 @@ const DSLAnimation = () => {
   );
 };
 
-const demoFrames = [
-  {
-    id: 1,
-    video: "https://static.cdn-luma.com/files/981e483f71aa764b/Company%20Thing%20Exported.mp4",
-    defaultPos: { x: 0, y: 0, w: 4, h: 4 },
-    corner: "",
-    edgeHorizontal: "",
-    edgeVertical: "",
-    mediaSize: 1,
-    borderThickness: 0,
-    borderSize: 100,
-    isHovered: false,
-  },
-  {
-    id: 2,
-    video: "https://static.cdn-luma.com/files/58ab7363888153e3/WebGL%20Exported%20(1).mp4",
-    defaultPos: { x: 4, y: 0, w: 4, h: 4 },
-    corner: "",
-    edgeHorizontal: "",
-    edgeVertical: "",
-    mediaSize: 1,
-    borderThickness: 0,
-    borderSize: 100,
-    isHovered: false,
-  },
-  {
-    id: 3,
-    video: "https://static.cdn-luma.com/files/58ab7363888153e3/Jitter%20Exported%20Poster.mp4",
-    defaultPos: { x: 8, y: 0, w: 4, h: 4 },
-    corner: "",
-    edgeHorizontal: "",
-    edgeVertical: "",
-    mediaSize: 1,
-    borderThickness: 0,
-    borderSize: 100,
-    isHovered: false,
-  },
-  {
-    id: 4,
-    video: "https://static.cdn-luma.com/files/58ab7363888153e3/Exported%20Web%20Video.mp4",
-    defaultPos: { x: 0, y: 4, w: 4, h: 4 },
-    corner: "",
-    edgeHorizontal: "",
-    edgeVertical: "",
-    mediaSize: 1,
-    borderThickness: 0,
-    borderSize: 100,
-    isHovered: false,
-  },
-  {
-    id: 5,
-    video: "https://static.cdn-luma.com/files/58ab7363888153e3/Logo%20Exported.mp4",
-    defaultPos: { x: 4, y: 4, w: 4, h: 4 },
-    corner: "",
-    edgeHorizontal: "",
-    edgeVertical: "",
-    mediaSize: 1,
-    borderThickness: 0,
-    borderSize: 100,
-    isHovered: false,
-  },
-  {
-    id: 6,
-    video: "https://static.cdn-luma.com/files/58ab7363888153e3/Animation%20Exported%20(4).mp4",
-    defaultPos: { x: 8, y: 4, w: 4, h: 4 },
-    corner: "",
-    edgeHorizontal: "",
-    edgeVertical: "",
-    mediaSize: 1,
-    borderThickness: 0,
-    borderSize: 100,
-    isHovered: false,
-  },
-  {
-    id: 7,
-    video: "https://static.cdn-luma.com/files/58ab7363888153e3/Illustration%20Exported%20(1).mp4",
-    defaultPos: { x: 0, y: 8, w: 4, h: 4 },
-    corner: "",
-    edgeHorizontal: "",
-    edgeVertical: "",
-    mediaSize: 1,
-    borderThickness: 0,
-    borderSize: 100,
-    isHovered: false,
-  },
-  {
-    id: 8,
-    video: "https://static.cdn-luma.com/files/58ab7363888153e3/Art%20Direction%20Exported.mp4",
-    defaultPos: { x: 4, y: 8, w: 4, h: 4 },
-    corner: "",
-    edgeHorizontal: "",
-    edgeVertical: "",
-    mediaSize: 1,
-    borderThickness: 0,
-    borderSize: 100,
-    isHovered: false,
-  },
-  {
-    id: 9,
-    video: "https://static.cdn-luma.com/files/58ab7363888153e3/Product%20Video.mp4",
-    defaultPos: { x: 8, y: 8, w: 4, h: 4 },
-    corner: "",
-    edgeHorizontal: "",
-    edgeVertical: "",
-    mediaSize: 1,
-    borderThickness: 0,
-    borderSize: 100,
-    isHovered: false,
-  },
-];
-
 export default function Home() {
   const brandLetters = ['D', 'I', 'G', 'I', 'T', 'A', 'L', 'S', 'T', 'U', 'D', 'I', 'O', 'L', 'A', 'B', 'S'];
 
@@ -1009,7 +831,7 @@ export default function Home() {
 
 
   // Typing animation state
-  const words = ['Together', 'Dreams', 'Reality'];
+  const words = ['Software', 'Systems', 'Impact'];
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [currentText, setCurrentText] = useState('');
   const [isTyping, setIsTyping] = useState(true);
@@ -1103,33 +925,47 @@ export default function Home() {
         {/* Header Letters with Scoreboard Effect */}
         <ScoreboardHeader letters={brandLetters} />
 
-        <div className="relative flex-1 z-10">
+        <div className="relative flex-1 z-10 flex flex-col justify-between h-full px-[4vw] pt-[12vh] pb-[5vh] md:block md:p-0">
           
-          {/* Main Headline - positioned exactly like reference */}
-          <div className="absolute left-[4vw] top-[70px]">
-            <h1 className="text-[clamp(38px,5.0vw,105px)] font-light leading-[1.1] text-black max-w-[65vw]">
-              We believe in the<br />
-              value of what can&apos;t<br />
-              be measured.
+          {/* Main Headline */}
+          <div className="md:absolute md:left-[4vw] md:top-[15vh]">
+            <h1 className="text-[clamp(32px,5.2vw,108px)] font-extralight leading-[1.05] tracking-[-0.02em] text-black max-w-[85vw] md:max-w-[65vw]">
+              We build the software,<br />
+              AI, and automation<br />
+              that scales your business.
             </h1>
+            <a
+              href="#contact"
+              className="inline-block mt-10 px-10 py-3.5 bg-black text-white text-[14px] font-normal tracking-[0.08em] uppercase hover:bg-neutral-800 transition-colors duration-300"
+            >
+              Start a Project
+            </a>
           </div>
 
-          {/* Body Text Paragraph - positioned exactly like reference */}
-          <div className="absolute right-[4vw] top-[390px] w-[min(380px,35vw)]">
-            <p className="text-[15px] font-normal leading-[1.65] text-black opacity-90">
-              Digital Studio Labs is an R&D team that designs and delivers custom software, 
-              automation, and AI systems. Our method is empirical: establish a baseline, prototype, instrument, evaluate, and iterate. 
-              Every build includes concise documentation, tests, and metrics on an open, portable stack.
+          {/* Desktop Body Text Paragraph */}
+          <div className="absolute right-[4vw] top-[40vh] w-[30vw] max-w-[360px] hidden md:block">
+            <p className="text-[14px] font-light leading-[1.7] text-black/80">
+              We design and deliver custom software, automation, and AI systems 
+              for forward-thinking organizations. We measure everything: baseline, prototype, instrument, 
+              evaluate, iterate. Every project ships with documentation, tests, and metrics you own.
             </p>
           </div>
 
-          {/* Navigation - positioned exactly like reference */}
-          <nav className="absolute left-[4vw] bottom-[100px]">
-            <ul className="space-y-[8px]">
-              <li><a href="#about-overview" className="text-[15px] font-normal text-black hover:underline hover:opacity-80 transition-all scroll-smooth underline-offset-2">Team</a></li>
-              <li><a href="#companies" className="text-[15px] font-normal text-black hover:underline hover:opacity-80 transition-all scroll-smooth underline-offset-2">Solutions</a></li>
-              <li><a href="#about" className="text-[15px] font-normal text-black hover:underline hover:opacity-80 transition-all scroll-smooth underline-offset-2">Experience</a></li>
-              <li><a href="#contact" className="text-[15px] font-normal text-black hover:underline hover:opacity-80 transition-all scroll-smooth underline-offset-2">Contact</a></li>
+          {/* Mobile Body Text Paragraph */}
+          <div className="md:hidden mt-auto mb-8 w-full max-w-[380px]">
+             <p className="text-[14px] font-light leading-[1.7] text-black/80">
+              We design and deliver custom software, automation, and AI systems 
+              for forward-thinking organizations. Every project ships with documentation, tests, and metrics you own.
+            </p>
+          </div>
+
+          {/* Navigation */}
+          <nav className="md:absolute md:left-[4vw] md:bottom-[8vh]">
+            <ul className="space-y-[10px]">
+              <li><a href="#about" className="text-[13px] font-light tracking-[0.05em] uppercase text-black/70 hover:text-black hover:tracking-[0.1em] transition-all duration-300 underline-offset-4">About</a></li>
+              <li><a href="#companies" className="text-[13px] font-light tracking-[0.05em] uppercase text-black/70 hover:text-black hover:tracking-[0.1em] transition-all duration-300 underline-offset-4">Work</a></li>
+              <li><a href="#about-overview" className="text-[13px] font-light tracking-[0.05em] uppercase text-black/70 hover:text-black hover:tracking-[0.1em] transition-all duration-300 underline-offset-4">Team</a></li>
+              <li><a href="#contact" className="text-[13px] font-light tracking-[0.05em] uppercase text-black/70 hover:text-black hover:tracking-[0.1em] transition-all duration-300 underline-offset-4">Contact</a></li>
             </ul>
           </nav>
 
@@ -1142,71 +978,70 @@ export default function Home() {
           {/* \about label in top left corner */}
           <div className="absolute left-[4vw] top-[4rem] z-30">
             <TextSplit
-              className="text-[clamp(14px,1.8vw,24px)] font-mono text-white/70 tracking-wide"
-              topClassName="text-white/70"
-              bottomClassName="text-white/70"
-              maxMove={50}
+              className="text-[clamp(12px,1.4vw,18px)] font-mono text-white/40 tracking-[0.1em]"
+              topClassName="text-white/40"
+              bottomClassName="text-white/40"
+              maxMove={40}
               falloff={0.3}
             >
               \about
             </TextSplit>
           </div>
 
-          {/* Main content area - exact match to reference screenshot */}
+          {/* Main content area */}
           <div className="absolute inset-0 flex flex-col">
             
-            {/* Top section - Black background with centered text (60% height) */}
-            <div className="h-[60%] bg-black flex items-center justify-center">
-              <div className="text-center px-[4vw]">
-                <p className="text-[clamp(14px,2vw,24px)] font-light text-white leading-[1.4] max-w-[800px]">
-                  At Digital Studio Labs, we focus on building strong connections that drive growth and 
-                  opportunity. Through rigorous engineering, we identify and develop solutions with the 
-                  potential for lasting success. By fostering key relationships and leveraging technical insights, we 
-                  maximize value and achieve sustainable results for our clients.
+            {/* Top section - Black background with centered text (58% height) */}
+            <div className="h-[58%] bg-black flex items-center justify-center">
+              <div className="text-center px-[6vw]">
+                <p className="text-[clamp(16px,1.8vw,22px)] font-extralight text-white/90 leading-[1.6] max-w-[680px] tracking-wide">
+                  We build strong partnerships through rigorous engineering. Every engagement starts with 
+                  a clear baseline, ships with measurable outcomes, and scales with your business.
                 </p>
               </div>
             </div>
 
-            {/* Bottom section - Image and cards in a row (40% height) */}
-            <div className="h-[40%] flex">
+            {/* Bottom section - Image and cards in a row (42% height) */}
+            <div className="h-[42%] flex">
               
-              {/* Left - City image */}
-              <div className="w-[50%] h-full">
+              {/* Left - Abstract image */}
+              <div className="w-[50%] h-full relative overflow-hidden">
                 <Image
-                  src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1200&h=800"
-                  alt="Urban cityscape"
+                  src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&h=800"
+                  alt="Digital network visualization"
                   width={1200}
                   height={800}
-                  className="w-full h-full object-cover grayscale"
+                  className="w-full h-full object-cover grayscale contrast-125"
                   priority
                 />
+                <div className="absolute inset-0 bg-black/20" />
               </div>
 
               {/* Right - Two white cards with divider */}
               <div className="w-[50%] h-full flex">
                 
                 {/* Left card - Technical Excellence */}
-                <div className="w-[50%] h-full bg-white hover:bg-gray-900 flex flex-col justify-center p-8 transition-all duration-300 group cursor-pointer">
-                  <div className="flex items-center space-x-3 mb-4">
-                    <div className="w-8 h-[1px] bg-black group-hover:bg-white transition-colors duration-300"></div>
-                    <h3 className="text-[16px] font-medium text-black group-hover:text-white transition-colors duration-300">Technical Excellence</h3>
+                <div className="w-[50%] h-full bg-white hover:bg-neutral-900 flex flex-col justify-center px-8 py-6 transition-all duration-500 group cursor-pointer">
+                  <div className="flex items-center space-x-3 mb-5">
+                    <div className="w-6 h-[1px] bg-black/30 group-hover:bg-white/40 group-hover:w-10 transition-all duration-500"></div>
+                    <h3 className="text-[14px] font-normal tracking-[0.04em] text-black group-hover:text-white transition-colors duration-500">Technical Excellence</h3>
                   </div>
-                  <p className="text-[13px] font-light text-black/80 group-hover:text-white/90 leading-[1.6] transition-colors duration-300">
-                    We engineer solutions across diverse domains to generate measurable impact and create lasting value.
+                  <p className="text-[13px] font-light text-black/60 group-hover:text-white/70 leading-[1.7] transition-colors duration-500">
+                    Production-grade software, AI systems, and automation engineered for measurable impact from day one.
                   </p>
                 </div>
 
                 {/* Vertical divider line */}
-                <div className="w-[0.5px] h-full bg-gray-300"></div>
+                <div className="w-[0.5px] h-full bg-neutral-200"></div>
 
-                {/* Right card - Research & Development */}
-                <div className="w-[50%] h-full bg-white hover:bg-gray-900 flex flex-col justify-center p-8 transition-all duration-300 group cursor-pointer">
-                  <div className="flex items-center space-x-3 mb-4">
-                    <div className="w-8 h-[1px] bg-black group-hover:bg-white transition-colors duration-300"></div>
-                    <h3 className="text-[16px] font-medium text-black group-hover:text-white transition-colors duration-300">Research & Development</h3>
+                {/* Right card - R&D Methodology */}
+                <div className="w-[50%] h-full bg-white hover:bg-neutral-900 flex flex-col justify-center px-8 py-6 transition-all duration-500 group cursor-pointer">
+                  <div className="flex items-center space-x-3 mb-5">
+                    <div className="w-6 h-[1px] bg-black/30 group-hover:bg-white/40 group-hover:w-10 transition-all duration-500"></div>
+                    <h3 className="text-[14px] font-normal tracking-[0.04em] text-black group-hover:text-white transition-colors duration-500">R&D Methodology</h3>
                   </div>
-                  <p className="text-[13px] font-light text-black/80 group-hover:text-white/90 leading-[1.6] transition-colors duration-300">
-                    We prototype, instrument, and iterate with empirical methodology to deliver sustainable business outcomes.
+                  <p className="text-[13px] font-light text-black/60 group-hover:text-white/70 leading-[1.7] transition-colors duration-500">
+                    Prototype, instrument, iterate. Empirical methodology that turns ambiguity into sustainable business outcomes.
                   </p>
                 </div>
 
@@ -1223,10 +1058,10 @@ export default function Home() {
           {/* \work label in top left corner */}
           <div className="absolute left-[4vw] top-[4rem] z-30">
             <TextSplit
-              className="text-[clamp(14px,1.8vw,24px)] font-mono text-black/70 tracking-wide"
-              topClassName="text-black/70"
-              bottomClassName="text-black/70"
-              maxMove={50}
+              className="text-[clamp(12px,1.4vw,18px)] font-mono text-black/30 tracking-[0.1em]"
+              topClassName="text-black/30"
+              bottomClassName="text-black/30"
+              maxMove={40}
               falloff={0.3}
             >
               \work
@@ -1236,28 +1071,25 @@ export default function Home() {
         </div>
       </section>
 
-
-
-
-      {/* Section 4: Our Team (moved from white section) */}
+      {/* Section 4: Team */}
       <section id="about-overview" className="section-container">
         <div className="relative w-full h-full bg-black">
-          {/* Small tech specs flag in top left with split effect */}
+          {/* \team label in top left corner */}
           <div className="absolute left-[4vw] top-[4rem] z-30">
             <TextSplit
-              className="text-[clamp(14px,1.8vw,24px)] font-mono text-white/70 tracking-wide"
-              topClassName="text-white/70"
-              bottomClassName="text-white/70"
-              maxMove={50}
+              className="text-[clamp(12px,1.4vw,18px)] font-mono text-white/40 tracking-[0.1em]"
+              topClassName="text-white/40"
+              bottomClassName="text-white/40"
+              maxMove={40}
               falloff={0.3}
             >
               \team
             </TextSplit>
           </div>
           
-          {/* Our Team content centered */}
-          <div className="absolute inset-0 flex items-center justify-center px-[4vw] pt-[8rem]">
-            <div className="w-full max-w-[1100px]">
+          {/* Team content — true center of viewport */}
+          <div className="absolute inset-0 flex items-center justify-center px-[4vw]">
+            <div className="w-full max-w-[1020px]">
               <HoverSliderDemo />
             </div>
           </div>
@@ -1272,29 +1104,29 @@ export default function Home() {
           {/* \contact label in top left corner */}
           <div className="absolute left-[4vw] top-[4rem] z-30">
             <TextSplit
-              className="text-[clamp(14px,1.8vw,24px)] font-mono text-black/70 tracking-wide"
-              topClassName="text-black/70"
-              bottomClassName="text-black/70"
-              maxMove={50}
+              className="text-[clamp(12px,1.4vw,18px)] font-mono text-black/30 tracking-[0.1em]"
+              topClassName="text-black/30"
+              bottomClassName="text-black/30"
+              maxMove={40}
               falloff={0.3}
             >
               \contact
             </TextSplit>
           </div>
           
-          {/* D/S/L Stacked Letters - Bottom Right with tighter spacing */}
-          <div className="absolute right-[3rem] bottom-[3rem] flex flex-col items-center gap-[0.75rem] z-20 md:right-[3rem] md:bottom-[3rem] sm:right-[2rem] sm:bottom-[2rem] xs:right-[1rem] xs:bottom-[1rem]">
+          {/* D/S/L Stacked Letters - Bottom Right */}
+          <div className="absolute right-[3rem] bottom-[3rem] flex flex-col items-center gap-[0.5rem] z-20 md:right-[3rem] md:bottom-[3rem]">
             <DSLLetter letter="D" />
             <DSLLetter letter="S" />
             <DSLLetter letter="L" />
           </div>
 
-          {/* Main Content - Mobile Responsive Layout */}
-          <div className="absolute left-[4vw] top-[12rem] md:left-[4vw] md:top-[12rem] md:max-w-[35vw] sm:left-[4vw] sm:top-[8rem] sm:max-w-[85vw] xs:left-[4vw] xs:top-[6rem] xs:max-w-[90vw]">
-            <div className="max-w-[35vw] md:max-w-[35vw] sm:max-w-[85vw] xs:max-w-[90vw]">
+          {/* Main Content */}
+          <div className="absolute left-[4vw] top-[10rem] md:left-[4vw] md:top-[10rem] md:max-w-[35vw]">
+            <div className="max-w-[35vw] md:max-w-[35vw]">
               
               {/* Animated Headline */}
-              <div className="relative mb-[3rem] md:mb-[3rem] sm:mb-[2rem] xs:mb-[1.5rem]">
+              <div className="relative mb-[2.5rem]">
                 <ProximityGradientText
                   colors={["#3b82f6", "#ec4899", "#fbbf24", "#3b82f6"]}
                   proximityRadius={500}
@@ -1303,31 +1135,49 @@ export default function Home() {
                 </ProximityGradientText>
               </div>
 
-              {/* Supporting Text */}
-              <div className="space-y-[2rem] max-w-[320px] md:space-y-[2rem] md:max-w-[320px] sm:space-y-[1.5rem] sm:max-w-[100%] xs:space-y-[1rem] xs:space-y-[1rem]">
-                <p className="text-[16px] font-light text-black/80 leading-[1.6] md:text-[16px] sm:text-[15px] xs:text-[14px]">
-                  Ready to build something extraordinary? We create custom software, automation, and AI systems 
-                  that deliver measurable business impact for forward-thinking organizations.
+              {/* Contact Form */}
+              <form className="space-y-[1.5rem] max-w-[340px]" onSubmit={(e) => { e.preventDefault(); }}>
+                <p className="text-[14px] font-light text-black/60 leading-[1.7]">
+                  Tell us about your project. We respond within one business day.
                 </p>
-                
-                <div className="space-y-[1rem] md:space-y-[1rem] sm:space-y-[0.75rem] xs:space-y-[0.5rem]">
-                  <p className="text-[14px] font-medium text-black md:text-[14px] sm:text-[13px] xs:text-[12px]">
-                    Start the conversation
-                  </p>
+                <input
+                  type="text"
+                  placeholder="Your name"
+                  required
+                  className="w-full bg-transparent border-b border-black/15 focus:border-black px-0 py-2.5 text-[14px] font-light text-black placeholder:text-black/30 focus:outline-none transition-colors duration-300"
+                />
+                <input
+                  type="email"
+                  placeholder="Email address"
+                  required
+                  className="w-full bg-transparent border-b border-black/15 focus:border-black px-0 py-2.5 text-[14px] font-light text-black placeholder:text-black/30 focus:outline-none transition-colors duration-300"
+                />
+                <textarea
+                  placeholder="Tell us about your project"
+                  rows={3}
+                  className="w-full bg-transparent border-b border-black/15 focus:border-black px-0 py-2.5 text-[14px] font-light text-black placeholder:text-black/30 focus:outline-none transition-colors duration-300 resize-none"
+                />
+                <button
+                  type="submit"
+                  className="px-10 py-3.5 bg-black text-white text-[13px] font-normal tracking-[0.08em] uppercase hover:bg-neutral-800 transition-colors duration-300"
+                >
+                  Send Message
+                </button>
+                <div className="pt-1">
                   <a 
                     href="mailto:hello@digitalstudiolabs.com"
-                    className="text-[14px] font-normal text-black/70 hover:text-black transition-colors duration-300 border-b border-black/20 hover:border-black/40 md:text-[14px] sm:text-[13px] xs:text-[12px]"
+                    className="text-[12px] font-light text-black/40 hover:text-black/70 transition-colors duration-300"
                   >
-                    hello@digitalstudiolabs.com
+                    or email hello@digitalstudiolabs.com directly
                   </a>
                 </div>
-              </div>
+              </form>
 
             </div>
           </div>
 
-          {/* Dynamic Image Mosaic - Moved higher up in the section */}
-          <div className="absolute left-[45vw] top-[-8rem] bottom-0 w-[550px] z-10 overflow-hidden lg:left-[45vw] lg:w-[550px] md:left-[42vw] md:w-[480px] md:top-[-6rem] md:bottom-0 sm:left-[38vw] sm:w-[400px] sm:top-[-4rem] sm:bottom-0 xs:hidden"
+          {/* Image Mosaic */}
+          <div className="absolute left-[45vw] top-[-8rem] bottom-0 w-[520px] z-10 overflow-hidden lg:left-[45vw] lg:w-[520px] md:left-[42vw] md:w-[460px] md:top-[-6rem] md:bottom-0 xs:hidden"
                style={{backgroundColor: 'transparent'}}>
             <ImageMosaic className="w-full h-full" />
           </div>
@@ -1335,18 +1185,8 @@ export default function Home() {
         </div>
       </section>
 
-            {/* Section 5: Footer/Directory */}
+      {/* Section 6: Footer */}
       <section id="footer" className="section-container bg-black relative overflow-hidden">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 opacity-[0.02]">
-          <div 
-            className="absolute inset-0"
-            style={{
-              backgroundImage: `radial-gradient(circle at 1px 1px, rgba(74, 144, 226, 0.3) 1px, transparent 0)`,
-              backgroundSize: '32px 32px'
-            }}
-          />
-        </div>
 
         <div className="relative w-full h-full py-[4rem] px-[4vw] flex flex-col">
           
@@ -1368,8 +1208,8 @@ export default function Home() {
               transition={{ duration: 1, delay: 0.3 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-[clamp(36px,5vw,72px)] font-light leading-[1.1] text-white mb-[2rem] tracking-wide flex items-center">
-                <span className="mr-4">Let&apos;s Create</span>
+              <h2 className="text-[clamp(32px,4.5vw,64px)] font-extralight leading-[1.1] text-white mb-[2rem] tracking-[0.02em] flex items-center justify-center">
+                <span className="mr-4">Let&apos;s Build</span>
                 <motion.span 
                   className="text-white inline-block relative min-w-[120px] text-left"
                   initial={{ opacity: 0, scale: 0.8, y: 20 }}
@@ -1411,53 +1251,29 @@ export default function Home() {
                     ))}
                   </span>
 
-                  {/* Subtle glow effect around the text */}
+                  {/* Subtle underline accent */}
                   <motion.div
-                    className="absolute inset-0 bg-white/20 blur-xl rounded-lg"
+                    className="absolute bottom-0 left-0 h-[1px] bg-white/20"
                     animate={{
-                      opacity: [0.2, 0.4, 0.2],
-                      scale: [0.8, 1.1, 0.8]
+                      width: ['0%', '100%', '0%'],
                     }}
                     transition={{
-                      duration: 2,
+                      duration: 3,
                       repeat: Infinity,
                       ease: "easeInOut"
                     }}
                   />
-
-                  {/* Sparkle particles for extra delight */}
-                  {[...Array(3)].map((_, i) => (
-                    <motion.div
-                      key={i}
-                      className="absolute w-1 h-1 bg-white rounded-full"
-                      style={{
-                        left: `${20 + i * 30}%`,
-                        top: `${10 + i * 10}%`
-                      }}
-                      animate={{
-                        scale: [0, 1, 0],
-                        opacity: [0, 1, 0],
-                        rotate: [0, 180, 360]
-                      }}
-                      transition={{
-                        duration: 1.5,
-                        repeat: Infinity,
-                        delay: i * 0.5,
-                        ease: "easeInOut"
-                      }}
-                    />
-                  ))}
                 </motion.span>
               </h2>
             </motion.div>
             <motion.p 
-              className="text-[16px] font-light text-white/70 leading-[1.6] max-w-[560px] mx-auto"
+              className="text-[15px] font-light text-white/50 leading-[1.7] max-w-[480px] mx-auto"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.5 }}
               viewport={{ once: true }}
             >
-              Ready to transform your vision into reality? Let us help you build custom software, automation, and AI systems that deliver measurable business impact.
+              Custom software, AI systems, and automation that deliver measurable business impact. Let&apos;s talk.
             </motion.p>
           </motion.div>
 
@@ -1482,18 +1298,18 @@ export default function Home() {
               >
                 <div className="space-y-[2rem]">
                   <div>
-                    <h3 className="text-[clamp(20px,2.5vw,28px)] font-light text-white mb-[1rem] tracking-wide">
+                    <h3 className="text-[clamp(18px,2vw,24px)] font-extralight text-white mb-[0.75rem] tracking-[0.02em]">
                       Digital Studio Labs
                     </h3>
-                    <p className="text-[14px] font-light text-white/70 leading-[1.5] max-w-[420px]">
-                      We design and deliver custom software, automation, and AI systems with rigorous R&D methodology. 
-                      Security, privacy, and reliability are designed in from day one.
+                    <p className="text-[13px] font-light text-white/50 leading-[1.6] max-w-[380px]">
+                      Custom software, automation, and AI systems built with rigorous methodology. 
+                      Security, privacy, and reliability from day one.
                     </p>
                   </div>
 
                   {/* Newsletter Signup */}
               <div className="space-y-[1rem]">
-                    <h4 className="text-[16px] font-light text-white tracking-wide">
+                    <h4 className="text-[14px] font-light text-white/80 tracking-[0.04em]">
                       Stay in the Loop
                     </h4>
                     <div className="relative group max-w-[400px]">
@@ -1510,8 +1326,8 @@ export default function Home() {
                         Subscribe
                       </motion.button>
                 </div>
-                    <p className="text-[12px] font-light text-white/50">
-                      Get insights on AI systems, automation, and technical innovation updates.
+                    <p className="text-[11px] font-light text-white/30">
+                      Insights on AI, automation, and technical innovation.
                     </p>
               </div>
                 </div>
@@ -1533,11 +1349,11 @@ export default function Home() {
                     </h3>
                     <div className="space-y-[1.2rem]">
                       {[
-                        { name: "Custom Software Development", href: "/custom-software" },
-                        { name: "AI & Machine Learning Systems", href: "/ai-ml" },
-                        { name: "Computer Vision Analytics", href: "/computer-vision" },
-                        { name: "Workflow Automation", href: "/automation" },
-                        { name: "Data Engineering & ETL", href: "/data-engineering" }
+                        { name: "Custom Software Development", href: "#companies" },
+                        { name: "AI & Machine Learning Systems", href: "#companies" },
+                        { name: "Computer Vision Analytics", href: "#companies" },
+                        { name: "Workflow Automation", href: "#companies" },
+                        { name: "Data Engineering & ETL", href: "#companies" }
                       ].map((item, index) => (
                         <motion.a 
                           key={index}
@@ -1566,11 +1382,11 @@ export default function Home() {
                     </h3>
                     <div className="space-y-[1.2rem]">
                       {[
-                        { name: "Internal Tools", href: "/internal-tools" },
-                        { name: "Customer Applications", href: "/customer-apps" },
-                        { name: "Data & ETL Pipelines", href: "/data-pipelines" },
-                        { name: "Intelligent Agents", href: "/intelligent-agents" },
-                        { name: "Analytics Dashboards", href: "/analytics" }
+                        { name: "Internal Tools", href: "#companies" },
+                        { name: "Customer Applications", href: "#companies" },
+                        { name: "Data & ETL Pipelines", href: "#companies" },
+                        { name: "Intelligent Agents", href: "#companies" },
+                        { name: "Analytics Dashboards", href: "#companies" }
                       ].map((item, index) => (
                         <motion.a 
                           key={index}
@@ -1599,11 +1415,10 @@ export default function Home() {
                     </h3>
                     <div className="space-y-[1.2rem]">
                       {[
-            
-                        { name: "Our Team", href: "/team" },
-                        { name: "Careers", href: "/careers" },
-                        { name: "Case Studies", href: "/case-studies" },
-                        { name: "Contact", href: "/contact" }
+                        { name: "Our Team", href: "#about-overview" },
+                        { name: "About", href: "#about" },
+                        { name: "Our Work", href: "#companies" },
+                        { name: "Contact", href: "#contact" }
                       ].map((item, index) => (
                         <motion.a 
                           key={index}
@@ -1637,7 +1452,7 @@ export default function Home() {
                 
                 {/* Contact Info */}
                 <div>
-                  <h3 className="text-[16px] font-light text-white mb-[1.5rem] tracking-wide">
+                  <h3 className="text-[14px] font-light text-white/80 mb-[1.5rem] tracking-[0.04em]">
                     Connect With Us
                   </h3>
                   <div className="space-y-[1.5rem]">
@@ -1647,27 +1462,17 @@ export default function Home() {
                       whileHover={{ x: 4 }}
                     >
                       <div className="w-6 h-6 rounded-full border border-white/20 flex items-center justify-center group-hover:border-white transition-colors duration-300">
-                        <span className="text-[10px]">@</span>
+                        <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                       </div>
                       <span className="text-[14px] font-light">hello@digitalstudiolabs.com</span>
                     </motion.a>
-                    <motion.a
-                    href="tel:+15551234567"
-                      className="group flex items-center space-x-3 text-white/70 hover:text-white transition-colors duration-300"
-                      whileHover={{ x: 4 }}
-                    >
-                      <div className="w-6 h-6 rounded-full border border-white/20 flex items-center justify-center group-hover:border-white transition-colors duration-300">
-                        <span className="text-[10px]">📞</span>
-                      </div>
-                      <span className="text-[14px] font-light">+1 (555) 123-4567</span>
-                    </motion.a>
                     <div className="flex items-start space-x-3 text-white/60">
                       <div className="w-6 h-6 rounded-full border border-white/20 flex items-center justify-center mt-0.5">
-                        <span className="text-[10px]">📍</span>
+                        <svg className="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                       </div>
                       <div className="text-[14px] font-light leading-[1.5]">
-                    San Francisco, CA<br />
-                    Innovation District
+                    Remote-first team<br />
+                    Based in the US
                       </div>
                     </div>
                 </div>
@@ -1675,16 +1480,15 @@ export default function Home() {
 
                 {/* Social Links */}
                 <div>
-                  <h3 className="text-[16px] font-light text-white mb-[1.5rem] tracking-wide">
+                  <h3 className="text-[14px] font-light text-white/80 mb-[1.5rem] tracking-[0.04em]">
                     Follow Our Journey
                   </h3>
                   <div className="flex space-x-4">
                     {[
-                      { name: "GitHub", href: "https://github.com", icon: "💻" },
-                      { name: "LinkedIn", href: "https://linkedin.com", icon: "💼" },
-                      { name: "Twitter", href: "https://twitter.com", icon: "🐦" },
-                      { name: "Dribbble", href: "https://dribbble.com", icon: "🎨" }
-                    ].map((social, index) => (
+                      { name: "GitHub", href: "https://github.com/HiNala", icon: <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg> },
+                      { name: "LinkedIn", href: "https://linkedin.com", icon: <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg> },
+                      { name: "X", href: "https://x.com", icon: <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg> },
+                    ].map((social) => (
                       <motion.a
                         key={social.name}
                         href={social.href}
@@ -1695,7 +1499,7 @@ export default function Home() {
                         whileTap={{ scale: 0.95 }}
                       >
                         <div className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10 hover:border-white transition-all duration-300">
-                          <span className="text-[16px]">{social.icon}</span>
+                          {social.icon}
                         </div>
                       </motion.a>
                     ))}
@@ -1717,15 +1521,15 @@ export default function Home() {
                 
                 {/* Copyright */}
                 <p className="text-[13px] font-light text-white/40">
-                  © 2024 Digital Studio Labs. All rights reserved.
+                  © {new Date().getFullYear()} Digital Studio Labs. All rights reserved.
                 </p>
                 
                 {/* Legal Links */}
                 <div className="flex flex-wrap gap-6">
                   {[
-                    { name: "Privacy Policy", href: "/privacy" },
-                    { name: "Terms of Service", href: "/terms" },
-                    { name: "Cookies", href: "/cookies" }
+                    { name: "Privacy Policy", href: "#" },
+                    { name: "Terms of Service", href: "#" },
+                    { name: "Cookies", href: "#" }
                   ].map((link, index) => (
                     <motion.a 
                       key={index}

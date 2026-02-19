@@ -19,8 +19,21 @@ interface ForecastModel {
 
 export function InteractiveScatterPlot() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
+  const containerRef = useRef<HTMLDivElement>(null)
   const [models, setModels] = useState<ForecastModel[]>([])
   const animationRef = useRef<number>()
+  const isVisibleRef = useRef(true)
+
+  useEffect(() => {
+    const el = containerRef.current
+    if (!el) return
+    const observer = new IntersectionObserver(
+      ([entry]) => { isVisibleRef.current = entry.isIntersecting },
+      { threshold: 0.1 }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     const generateTimeSeriesData = () => {
@@ -82,6 +95,10 @@ export function InteractiveScatterPlot() {
     canvas.height = 700
 
     const animate = () => {
+      if (!isVisibleRef.current) {
+        animationRef.current = requestAnimationFrame(animate)
+        return
+      }
       ctx.fillStyle = "#ffffff"
       ctx.fillRect(0, 0, canvas.width, canvas.height)
 
@@ -130,28 +147,28 @@ export function InteractiveScatterPlot() {
       ctx.font = "12px 'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
       ctx.textAlign = "center"
 
+      const timeLabels = ["Audit", "Discovery", "Build", "Test", "Deploy", "Measure", "Optimize", "Scale", "Maintain"]
       for (let i = 0; i <= 8; i++) {
         const x = chartLeft + (i * chartWidth) / 8
-        const timeValue = Math.round((i * 80) / 8)
-        ctx.fillText(`T${timeValue}`, x, chartTop + chartHeight + 20)
+        ctx.fillText(timeLabels[i], x, chartTop + chartHeight + 20)
       }
 
       ctx.textAlign = "right"
+      const yLabels = ["Baseline", "", "Efficiency Gain", "", "Automation ROI", "", "Full Scale"]
       for (let i = 0; i <= 6; i++) {
         const y = chartTop + chartHeight - (i * chartHeight) / 6
-        const value = Math.round(100 + (i * 180) / 6)
-        ctx.fillText(value.toString(), chartLeft - 10, y + 4)
+        ctx.fillText(yLabels[i], chartLeft - 10, y + 4)
       }
 
       ctx.textAlign = "center"
       ctx.font = "13px 'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
       ctx.fillStyle = "#475569"
-      ctx.fillText("Time Periods →", chartLeft + chartWidth / 2, canvas.height - 20)
+      ctx.fillText("Engagement Lifecycle →", chartLeft + chartWidth / 2, canvas.height - 20)
 
       ctx.save()
       ctx.translate(25, chartTop + chartHeight / 2)
       ctx.rotate(-Math.PI / 2)
-      ctx.fillText("← Growth Metric", 0, 0)
+      ctx.fillText("← Client ROI", 0, 0)
       ctx.restore()
 
       const separatorX = chartLeft + (50 * chartWidth) / 80
@@ -167,7 +184,7 @@ export function InteractiveScatterPlot() {
       ctx.fillStyle = "#475569"
       ctx.font = "12px 'Inter', -apple-system, BlinkMacSystemFont, sans-serif"
       ctx.textAlign = "center"
-      ctx.fillText("Historical | Forecast", separatorX, chartTop - 10)
+      ctx.fillText("Delivered Results | Projected Impact", separatorX, chartTop - 10)
 
       const cycleDuration = 40000
       const growDuration = 30000
@@ -350,7 +367,7 @@ export function InteractiveScatterPlot() {
   }, [models])
 
   return (
-    <div className="relative bg-white">
+    <div ref={containerRef} className="relative bg-white">
       <div className="p-4 max-w-[1300px] mx-auto">
         <canvas
           ref={canvasRef}
@@ -359,15 +376,15 @@ export function InteractiveScatterPlot() {
         />
       </div>
       <div className="px-6 py-3 max-w-[1300px] mx-auto">
-        <p className="text-[10px] md:text-[11px] font-mono text-gray-800 mb-1">Complete Data Visualization</p>
-        <p className="text-[10px] md:text-[11px] font-mono text-gray-600 leading-relaxed mb-2">
-          Watch as the complete time series unfolds with confidence intervals, showing both historical data and
-          AI-generated forecasts growing together in one smooth animation.
+        <p className="text-[10px] md:text-[11px] font-light text-gray-700 mb-1 tracking-wide">Client ROI Over Engagement Lifecycle</p>
+        <p className="text-[10px] md:text-[11px] font-light text-gray-500 leading-relaxed mb-2">
+          We audit your current systems, build and deploy custom solutions, then measure real impact.
+          Confidence intervals show best-case and conservative projections so you can plan for scale.
         </p>
-        <div className="flex items-center gap-3 text-[9px] md:text-[10px] font-mono text-gray-500">
-          <span>• Main Forecast</span>
-          <span>• Upper Confidence</span>
-          <span>• Lower Confidence</span>
+        <div className="flex items-center gap-4 text-[9px] md:text-[10px] font-light text-gray-400">
+          <span className="flex items-center gap-1.5"><span className="w-2 h-[2px] bg-blue-500 inline-block"></span>Measured ROI</span>
+          <span className="flex items-center gap-1.5"><span className="w-2 h-[2px] bg-emerald-500 inline-block"></span>Best Case</span>
+          <span className="flex items-center gap-1.5"><span className="w-2 h-[2px] bg-red-400 inline-block"></span>Conservative</span>
         </div>
       </div>
     </div>
