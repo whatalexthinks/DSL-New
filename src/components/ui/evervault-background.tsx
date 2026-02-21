@@ -1,6 +1,6 @@
 "use client"
 
-import { useMotionValue, useSpring } from "framer-motion"
+import { useMotionValue, useSpring, type MotionValue } from "framer-motion"
 import { useState, useEffect, useRef } from "react"
 import { useMotionTemplate, motion } from "framer-motion"
 
@@ -76,8 +76,8 @@ export const EvervaultBackground = () => {
 }
 
 interface BackgroundPatternProps {
-  mouseX: any
-  mouseY: any
+  mouseX: MotionValue<number>
+  mouseY: MotionValue<number>
   backgroundText: string
 }
 

@@ -12,8 +12,9 @@ function cn(...classes: (string | undefined | null | boolean)[]): string {
 }
 
 const CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0011001100110011"
+const TYPING_WORDS = ['Software', 'Systems', 'Impact']
 
-function ScoreboardHeader({ letters, className = "" }: { letters: string[], className?: string }) {
+function ScoreboardHeader({ className = "" }: { className?: string }) {
   // Convert letters to words with spaces: DIGITAL STUDIO LABS
   const words = ["DIGITAL", "STUDIO", "LABS"]
   const allLetters = words.join(" ").split("")
@@ -822,16 +823,11 @@ const DSLAnimation = () => {
 };
 
 export default function Home() {
-  const brandLetters = ['D', 'I', 'G', 'I', 'T', 'A', 'L', 'S', 'T', 'U', 'D', 'I', 'O', 'L', 'A', 'B', 'S'];
-
-
-
 
 
 
 
   // Typing animation state
-  const words = ['Software', 'Systems', 'Impact'];
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [currentText, setCurrentText] = useState('');
   const [isTyping, setIsTyping] = useState(true);
@@ -862,7 +858,7 @@ export default function Home() {
   useEffect(() => {
     if (!typingStarted) return;
 
-    const currentWord = words[currentWordIndex];
+    const currentWord = TYPING_WORDS[currentWordIndex];
     let timeoutId: NodeJS.Timeout;
 
     if (isTyping) {
@@ -886,14 +882,14 @@ export default function Home() {
       } else {
         // Move to next word
         timeoutId = setTimeout(() => {
-          setCurrentWordIndex((prev) => (prev + 1) % words.length);
+          setCurrentWordIndex((prev) => (prev + 1) % TYPING_WORDS.length);
           setIsTyping(true);
         }, 300 + Math.random() * 200);
       }
     }
 
     return () => clearTimeout(timeoutId);
-  }, [currentText, isTyping, currentWordIndex, words, typingStarted]);
+  }, [currentText, isTyping, currentWordIndex, typingStarted]);
 
 
 
@@ -923,7 +919,7 @@ export default function Home() {
         <EvervaultBackground />
         
         {/* Header Letters with Scoreboard Effect */}
-        <ScoreboardHeader letters={brandLetters} />
+        <ScoreboardHeader />
 
         <div className="relative flex-1 z-10 flex flex-col justify-between h-full px-[4vw] pt-[12vh] pb-[5vh] md:block md:p-0">
           
