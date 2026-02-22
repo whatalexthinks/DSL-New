@@ -26,7 +26,7 @@ export function AboutCard() {
           <div className="space-y-3 md:space-y-4">
             <h2 className="text-[clamp(24px,3.5vw,36px)] font-light text-black tracking-tight">What We Build</h2>
             <p className="text-[13px] md:text-[14px] text-black/70 leading-[1.7] font-light max-w-[440px]">
-              End-to-end technical solutions — from custom applications to AI systems, 
+              End-to-end technical solutions, from custom applications to AI systems, 
               computer vision, and workflow automation. Every engagement starts with a baseline 
               and ships with measurable outcomes.
             </p>

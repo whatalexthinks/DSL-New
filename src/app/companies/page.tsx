@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 
 export default function CompaniesPage() {
@@ -100,7 +101,7 @@ export default function CompaniesPage() {
         </div>
 
         <motion.div
-          className="mt-16 pt-16 border-t border-black/8"
+          className="mt-16 pt-16 border-t border-black/8 relative"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.8 }}
@@ -111,13 +112,13 @@ export default function CompaniesPage() {
               <h3 className="text-[clamp(20px,3vw,28px)] font-extralight text-black mb-2 tracking-[-0.01em]">Ready to start?</h3>
               <p className="text-[14px] font-light text-black/50">Let&apos;s discuss your project and find the right approach.</p>
             </div>
-            <a
-              href="/#contact"
-              className="px-10 py-3.5 bg-black text-white text-[13px] font-normal tracking-[0.08em] uppercase hover:bg-neutral-800 transition-colors duration-300"
-            >
-              Start a Project
-            </a>
           </div>
+          <Link
+            href="/#contact"
+            className="absolute right-0 bottom-0 text-black text-[13px] font-normal tracking-[0.08em] uppercase underline hover:text-black/80 transition-colors duration-300"
+          >
+            Start a Project
+          </Link>
         </motion.div>
       </div>
     </div>

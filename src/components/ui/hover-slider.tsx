@@ -182,41 +182,56 @@ const TEAM_MEMBERS = [
 		id: "alexander",
 		name: "Alexander Permut",
 		role: "Brand & Client Strategy",
-		description: "Leads client relationships and brand strategy, translating business goals into project roadmaps",
-		bio: "With a background in business development and creative direction, Alexander bridges the gap between client vision and technical execution. He ensures every engagement starts with clear objectives and delivers measurable value.",
+		description: "",
+		bio: "Alex leads client relationships and brand strategy at DSL. He has led large-scale, high-stakes programs across industries and brings that same discipline to every engagement: clear objectives, trusted partnerships, and outcomes that last. He bridges client vision and technical execution so we build the right thing, the right way.",
 		linkedIn: "https://www.linkedin.com/in/alexanderpermut/",
-		imageUrl:
-			"https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Alex-permut.jpg-f8TTuTdb5lbA8bTwFiNGOFcWMBSo9k.jpeg",
+		imageUrl: "/team/Alex-permut-3.jpg",
 	},
 	{
 		id: "brian",
 		name: "Brian Permut",
 		role: "Software Engineering Lead",
-		description: "Architects full-stack systems and automation pipelines across web, mobile, and cloud infrastructure",
-		bio: "A full-stack engineer with deep expertise in Next.js, Node, and cloud-native architecture. Brian leads technical delivery, designing systems that scale from prototype to production with CI/CD, observability, and security built in.",
+		description: "",
+		bio: "Brian leads our engineering practice, architecting full-stack systems and automation pipelines across web, mobile, and cloud. With deep expertise in Next.js, Node, and cloud-native architecture, he designs systems that scale from prototype to production with CI/CD, observability, and security built in.",
 		linkedIn: "https://www.linkedin.com/in/brianpermut/",
-		imageUrl:
-			"https://hebbkx1anhila5yf.public.blob.vercel-storage.com/brian-permut.jpg-HB695ikHYz645dZqtn0vurNvNcsG9k.jpeg",
+		imageUrl: "/team/brian-permut-2.jpg",
 	},
 	{
 		id: "sanket",
 		name: "Sanket Deshpande",
 		role: "Machine Learning Engineer",
-		description: "Builds production ML systems including NLP, forecasting models, and retrieval-augmented generation",
-		bio: "Sanket specializes in deploying ML at scale — from RAG pipelines and LLM fine-tuning to real-time forecasting models. He brings academic rigor and production pragmatism to every AI system DSL ships.",
+		description: "",
+		bio: "Sanket is our machine learning engineer. He builds production ML systems, from NLP and forecasting models to retrieval-augmented generation, and brings academic rigor and production pragmatism to every AI system we ship.",
 		linkedIn: "https://www.linkedin.com/in/sanketdeshpande/",
-		imageUrl:
-			"https://hebbkx1anhila5yf.public.blob.vercel-storage.com/SanketTeamPhoto.jpg-pB1HDpMGETMMprJvwkt2ZAJUuW5DlZ.jpeg",
+		imageUrl: "/team/Sanket.jpg",
 	},
 	{
-		id: "open-role",
-		name: "Your Name Here",
-		role: "Next Team Member",
-		description: "We're growing — if you build at the intersection of AI, automation, and great software, let's talk",
-		bio: "We're looking for engineers, designers, and technical leaders who want to build world-class software. If that sounds like you, reach out.",
+		id: "connor",
+		name: "Connor Harper",
+		role: "Research Engineer",
+		description: "",
+		bio: "Connor is a PhD candidate in applied physics and a Principal Investigator on a Nuclear Science User Facilities award. He has engineered novel experimental techniques, built Monte Carlo simulation models, and led design and instrumentation work at national labs and in industry. He brings that same rigor to DSL’s R&D and prototyping.",
 		linkedIn: "mailto:hello@digitalstudiolabs.com",
 		imageUrl:
 			"https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&h=800&q=80",
+	},
+	{
+		id: "peter",
+		name: "Peter Razumovsky",
+		role: "Growth Executive",
+		description: "",
+		bio: "At DSL, Peter shapes revenue architecture for global brands and digital leaders. He builds full-funnel growth systems that connect strategy, performance, and product. Transforming traditional marketing into a compounding growth function.",
+		linkedIn: "mailto:hello@digitalstudiolabs.com",
+		imageUrl: "/team/Pete.png",
+	},
+	{
+		id: "daniel",
+		name: "Daniel Madey",
+		role: "Marketing + Social Media",
+		description: "",
+		bio: "Dany is our in-house marketing and social media expert, specializing in content strategy, performance advertising, influencer partnerships. Using analytics-driven optimisation to boost traffic, leads, and brand awareness.",
+		linkedIn: "mailto:hello@digitalstudiolabs.com",
+		imageUrl: "/team/daniel.png",
 	},
 ]
 
@@ -227,8 +242,6 @@ const LinkedInIcon = () => (
 )
 
 export function HoverSliderDemo() {
-	const [expandedBio, setExpandedBio] = React.useState<number | null>(null)
-
 	return (
 		<HoverSlider className="w-full h-full flex items-center justify-center p-4 md:px-10 bg-transparent text-white">
 			<div className="grid grid-cols-1 md:grid-cols-[440px_1fr] items-center gap-8 md:gap-14 max-w-[1020px] mx-auto">
@@ -276,7 +289,7 @@ export function HoverSliderDemo() {
 							))}
 						</HoverSliderImageWrap>
 
-						{/* LinkedIn icon — floats at bottom-right of image */}
+						{/* LinkedIn icon - floats at bottom-right of image */}
 						{TEAM_MEMBERS.map((member, index) => (
 							<HoverSliderContext.Consumer key={`li-${member.id}`}>
 								{(context) => (
@@ -300,13 +313,12 @@ export function HoverSliderDemo() {
 						))}
 					</div>
 
-					{/* Role + description + expandable bio */}
-					<div className="mt-3 relative min-h-[4.5rem] md:min-h-[5.5rem] overflow-visible text-center px-2">
+					{/* Role + description + bio (always visible) */}
+					<div className="mt-3 relative min-h-[6rem] md:min-h-[8rem] overflow-visible text-center px-2">
 						{TEAM_MEMBERS.map((member, index) => (
 							<HoverSliderContext.Consumer key={member.id}>
 								{(context) => {
 									const isActive = context?.activeSlide === index
-									const isBioOpen = expandedBio === index && isActive
 									return (
 										<motion.div
 											className="absolute inset-x-0 top-0 whitespace-normal break-words"
@@ -319,32 +331,17 @@ export function HoverSliderDemo() {
 												opacity: { duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] },
 											}}
 										>
-											<div className="text-[11px] md:text-[12px] font-normal text-white/70 tracking-[0.1em] uppercase mb-1">
+											<div className="text-[13px] md:text-[14px] font-normal text-white/80 tracking-[0.1em] uppercase mb-1">
 												{member.role}
 											</div>
-											<div className="text-[11px] md:text-[12px] text-white/40 font-light leading-[1.5] mb-1.5">
-												{member.description}
-											</div>
-
-											{/* Expand/collapse bio toggle */}
-											<button
-												onClick={() => setExpandedBio(isBioOpen ? null : index)}
-												className="text-[10px] md:text-[11px] text-white/30 hover:text-white/60 transition-colors duration-300 tracking-[0.06em] uppercase font-light"
-											>
-												{isBioOpen ? "– less" : "+ bio"}
-											</button>
-
-											{/* Bio panel — slides open */}
-											<motion.div
-												className="overflow-hidden"
-												initial={false}
-												animate={{ height: isBioOpen ? "auto" : 0, opacity: isBioOpen ? 1 : 0 }}
-												transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
-											>
-												<p className="text-[11px] md:text-[12px] text-white/50 font-light leading-[1.6] mt-2 max-w-[400px] mx-auto">
+											{member.description ? (
+												<div className="text-[13px] md:text-[14px] text-white/60 font-light leading-[1.5] mb-1.5">
+													{member.description}
+												</div>
+											) : null}
+<p className="text-[14px] md:text-[15px] text-white/60 font-light leading-[1.6] mt-2 max-w-[400px] mx-auto">
 													{member.bio}
 												</p>
-											</motion.div>
 										</motion.div>
 									)
 								}}

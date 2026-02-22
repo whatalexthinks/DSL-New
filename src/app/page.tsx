@@ -97,7 +97,7 @@ function ScoreboardHeader({ letters, className = "" }: { letters: string[], clas
         // Map original letter positions to new positions for D, S, L emphasis
         const originalDIndex = 0; // D in DIGITAL
         const originalSIndex = 8; // S in STUDIO (D-I-G-I-T-A-L-SPACE-S)
-        const originalLIndex = 14; // L in LABS (D-I-G-I-T-A-L-SPACE-S-T-U-D-I-O-SPACE-L)
+        const originalLIndex = 15; // L in LABS (D-I-G-I-T-A-L-SPACE-S-T-U-D-I-O-SPACE-L)
         const isFirstLetter = index === originalDIndex || index === originalSIndex || index === originalLIndex;
         
         return (
@@ -452,45 +452,46 @@ const DSLLetter: React.FC<DSLLetterProps> = ({ letter }) => {
   );
 };
 
+// Contact section mosaic: real studio/work imagery (less stock, more relevant to building products)
 const DESIGN_IMAGES = [
   {
-    src: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=800&h=600",
-    alt: "Code on screen",
+    src: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&h=600",
+    alt: "Code editor",
     aspectRatio: "aspect-[4/3]",
     width: 800,
     height: 600,
   },
   {
-    src: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=600&h=800",
-    alt: "Digital network",
+    src: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&h=800",
+    alt: "Development",
     aspectRatio: "aspect-[3/4]",
     width: 600,
     height: 800,
   },
   {
-    src: "https://images.unsplash.com/photo-1518432031352-d6fc5c10da5a?auto=format&fit=crop&w=800&h=450",
-    alt: "Data visualization",
+    src: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&h=450",
+    alt: "Workspace",
     aspectRatio: "aspect-[16/9]",
     width: 800,
     height: 450,
   },
   {
-    src: "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=600&h=800",
-    alt: "Developer workspace",
+    src: "https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?auto=format&fit=crop&w=600&h=800",
+    alt: "Desk and laptop",
     aspectRatio: "aspect-[3/4]",
     width: 600,
     height: 800,
   },
   {
-    src: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=800&h=600",
-    alt: "Circuit board abstract",
+    src: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&h=600",
+    alt: "Laptop and notes",
     aspectRatio: "aspect-[4/3]",
     width: 800,
     height: 600,
   },
   {
-    src: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=600&h=800",
-    alt: "Matrix data",
+    src: "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=600&h=800",
+    alt: "Laptop work",
     aspectRatio: "aspect-[3/4]",
     width: 600,
     height: 800,
@@ -499,43 +500,43 @@ const DESIGN_IMAGES = [
 
 const RIGHT_COLUMN_IMAGES = [
   {
-    src: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&h=450",
-    alt: "Server infrastructure",
+    src: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&h=450",
+    alt: "Collaboration",
     aspectRatio: "aspect-[16/9]",
     width: 800,
     height: 450,
   },
   {
-    src: "https://images.unsplash.com/photo-1535378917042-10a22c95931a?auto=format&fit=crop&w=600&h=800",
-    alt: "AI neural concept",
+    src: "https://images.unsplash.com/photo-1558403194-611308249627?auto=format&fit=crop&w=600&h=800",
+    alt: "Whiteboard and planning",
     aspectRatio: "aspect-[3/4]",
     width: 600,
     height: 800,
   },
   {
-    src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&h=600",
-    alt: "Analytics dashboard",
+    src: "https://images.unsplash.com/photo-1542744094-24638eff58bb?auto=format&fit=crop&w=800&h=600",
+    alt: "Team at computer",
     aspectRatio: "aspect-[4/3]",
     width: 800,
     height: 600,
   },
   {
-    src: "https://images.unsplash.com/photo-1517433456452-f9633a875f6f?auto=format&fit=crop&w=600&h=800",
-    alt: "Minimal workspace",
+    src: "https://images.unsplash.com/photo-1551431009-a802eeec77b1?auto=format&fit=crop&w=600&h=800",
+    alt: "Discussion",
     aspectRatio: "aspect-[3/4]",
     width: 600,
     height: 800,
   },
   {
-    src: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&h=480",
-    alt: "Team collaboration",
+    src: "https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=800&h=480",
+    alt: "Office",
     aspectRatio: "aspect-[5/3]",
     width: 800,
     height: 480,
   },
   {
-    src: "https://images.unsplash.com/photo-1563986768609-322da13575f2?auto=format&fit=crop&w=800&h=600",
-    alt: "Technology abstract",
+    src: "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=800&h=600",
+    alt: "Design and build",
     aspectRatio: "aspect-[4/3]",
     width: 800,
     height: 600,
@@ -830,6 +831,9 @@ export default function Home() {
 
 
 
+  // About section expandable cards
+  const [expandedAboutCard, setExpandedAboutCard] = useState<'technical' | 'methodology' | null>(null);
+
   // Typing animation state
   const words = ['Software', 'Systems', 'Impact'];
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
@@ -930,32 +934,29 @@ export default function Home() {
           {/* Main Headline */}
           <div className="md:absolute md:left-[4vw] md:top-[15vh]">
             <h1 className="text-[clamp(32px,5.2vw,108px)] font-extralight leading-[1.05] tracking-[-0.02em] text-black max-w-[85vw] md:max-w-[65vw]">
-              We build the software,<br />
-              AI, and automation<br />
-              that scales your business.
+              We build the technical infrastructure for the next generation of industry leaders.
             </h1>
-            <a
-              href="#contact"
-              className="inline-block mt-10 px-10 py-3.5 bg-black text-white text-[14px] font-normal tracking-[0.08em] uppercase hover:bg-neutral-800 transition-colors duration-300"
-            >
-              Start a Project
-            </a>
           </div>
 
+          {/* Start a Project - bottom right */}
+          <a
+            href="#contact"
+            className="absolute right-[4vw] bottom-[8vh] text-black text-[13px] font-normal tracking-[0.08em] uppercase underline hover:text-black/80 transition-colors duration-300 md:block"
+          >
+            Start a Project
+          </a>
+
           {/* Desktop Body Text Paragraph */}
-          <div className="absolute right-[4vw] top-[40vh] w-[30vw] max-w-[360px] hidden md:block">
+          <div className="absolute right-[4vw] w-[30vw] max-w-[360px] hidden md:block" style={{ top: 'calc(40vh + 1.5in)' }}>
             <p className="text-[14px] font-light leading-[1.7] text-black/80">
-              We design and deliver custom software, automation, and AI systems 
-              for forward-thinking organizations. We measure everything: baseline, prototype, instrument, 
-              evaluate, iterate. Every project ships with documentation, tests, and metrics you own.
+              Digital Studio Labs is a San Francisco-based engineering firm. From AI automation to custom web platforms, we architect, instrument, and scale the systems that define ambitious companies.
             </p>
           </div>
 
           {/* Mobile Body Text Paragraph */}
           <div className="md:hidden mt-auto mb-8 w-full max-w-[380px]">
              <p className="text-[14px] font-light leading-[1.7] text-black/80">
-              We design and deliver custom software, automation, and AI systems 
-              for forward-thinking organizations. Every project ships with documentation, tests, and metrics you own.
+              Digital Studio Labs is a San Francisco-based engineering firm. From AI automation to custom web platforms, we architect, instrument, and scale the systems that define ambitious companies.
             </p>
           </div>
 
@@ -975,7 +976,7 @@ export default function Home() {
       {/* Section 2: About Section */}
       <section id="about" className="section-container">
         <div className="relative w-full h-full bg-black">
-          {/* \about label in top left corner */}
+          {/* \about label in top left */}
           <div className="absolute left-[4vw] top-[4rem] z-30">
             <TextSplit
               className="text-[clamp(12px,1.4vw,18px)] font-mono text-white/40 tracking-[0.1em]"
@@ -990,63 +991,82 @@ export default function Home() {
 
           {/* Main content area */}
           <div className="absolute inset-0 flex flex-col">
-            
-            {/* Top section - Black background with centered text (58% height) */}
-            <div className="h-[58%] bg-black flex items-center justify-center">
-              <div className="text-center px-[6vw]">
-                <p className="text-[clamp(16px,1.8vw,22px)] font-extralight text-white/90 leading-[1.6] max-w-[680px] tracking-wide">
-                  We build strong partnerships through rigorous engineering. Every engagement starts with 
-                  a clear baseline, ships with measurable outcomes, and scales with your business.
+            {/* Top section - Body copy centered, wide block (wider than tall) */}
+            <div className="h-[58%] bg-black flex items-center justify-center px-[6vw]">
+              <div className="text-center w-full max-w-[min(70rem,88vw)] flex items-center justify-center">
+                <p className="text-[clamp(15px,1.6vw,19px)] font-light text-white/90 leading-[1.75] tracking-wide">
+                  We believe the best technical foundations are built on trust, not just code. Digital Studio Labs is a specialized partner for founders who need more than a standard development shop. We are the bridge between ambitious concepts and production-ready reality. By viewing code as a craft and partnerships as a long-term investment, we eliminate technical debt before it starts. Whether we are architecting AI automation or custom web platforms, we treat your baseline as our own. We ship with a level of care and empirical rigor that ensures your vision is built to scale.
                 </p>
               </div>
             </div>
 
-            {/* Bottom section - Image and cards in a row (42% height) */}
-            <div className="h-[42%] flex">
-              
+            {/* Bottom section - Image left, cards right; whole row height expands when a card is open */}
+            <motion.div
+              className="flex min-h-0"
+              initial={false}
+              animate={{ height: expandedAboutCard ? '58%' : '42%' }}
+              transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
+            >
               {/* Left - Abstract image */}
-              <div className="w-[50%] h-full relative overflow-hidden">
+              <div className="w-[50%] h-full relative overflow-hidden shrink-0">
                 <Image
                   src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&h=800"
                   alt="Digital network visualization"
                   width={1200}
                   height={800}
-                  className="w-full h-full object-cover grayscale contrast-125"
+                  className="w-full h-full object-cover"
                   priority
                 />
                 <div className="absolute inset-0 bg-black/20" />
               </div>
 
-              {/* Right - Two white cards with divider */}
-              <div className="w-[50%] h-full flex">
-                
-                {/* Left card - Technical Excellence */}
-                <div className="w-[50%] h-full bg-white hover:bg-neutral-900 flex flex-col justify-center px-8 py-6 transition-all duration-500 group cursor-pointer">
+              {/* Right - Two expandable cards */}
+              <div className="w-[50%] h-full flex min-h-0">
+                <button
+                  type="button"
+                  onClick={() => setExpandedAboutCard((c) => (c === 'technical' ? null : 'technical'))}
+                  className={`w-[50%] h-full flex flex-col justify-center px-8 py-6 text-left transition-colors duration-500 group cursor-pointer border-0 ${expandedAboutCard === 'technical' ? 'bg-neutral-900' : 'bg-white hover:bg-neutral-900'}`}
+                >
                   <div className="flex items-center space-x-3 mb-5">
-                    <div className="w-6 h-[1px] bg-black/30 group-hover:bg-white/40 group-hover:w-10 transition-all duration-500"></div>
-                    <h3 className="text-[14px] font-normal tracking-[0.04em] text-black group-hover:text-white transition-colors duration-500">Technical Excellence</h3>
+                    <div className={`w-6 h-[1px] transition-all duration-500 ${expandedAboutCard === 'technical' ? 'bg-white/40 w-10' : 'bg-black/30 group-hover:bg-white/40 group-hover:w-10'}`} />
+                    <h3 className={`text-[14px] font-normal tracking-[0.04em] transition-colors duration-500 ${expandedAboutCard === 'technical' ? 'text-white' : 'text-black group-hover:text-white'}`}>
+                      Technical Excellence
+                    </h3>
                   </div>
-                  <p className="text-[13px] font-light text-black/60 group-hover:text-white/70 leading-[1.7] transition-colors duration-500">
+                  <p className={`text-[13px] font-light leading-[1.7] transition-colors duration-500 ${expandedAboutCard === 'technical' ? 'text-white/70' : 'text-black/60 group-hover:text-white/70'}`}>
                     Production-grade software, AI systems, and automation engineered for measurable impact from day one.
                   </p>
-                </div>
+                  {expandedAboutCard === 'technical' && (
+                    <p className="text-[13px] font-light text-white/70 leading-[1.7] mt-4">
+                      We ship with CI/CD, observability, and security from day one. Stack choices are driven by your constraints and goals, whether that’s Next.js and React, Node backends, or cloud-native infra. Every system is documented, tested, and built to evolve.
+                    </p>
+                  )}
+                </button>
 
-                {/* Vertical divider line */}
-                <div className="w-[0.5px] h-full bg-neutral-200"></div>
+                <div className="w-[0.5px] h-full bg-neutral-200 shrink-0" />
 
-                {/* Right card - R&D Methodology */}
-                <div className="w-[50%] h-full bg-white hover:bg-neutral-900 flex flex-col justify-center px-8 py-6 transition-all duration-500 group cursor-pointer">
+                <button
+                  type="button"
+                  onClick={() => setExpandedAboutCard((c) => (c === 'methodology' ? null : 'methodology'))}
+                  className={`w-[50%] h-full flex flex-col justify-center px-8 py-6 text-left transition-colors duration-500 group cursor-pointer border-0 ${expandedAboutCard === 'methodology' ? 'bg-neutral-900' : 'bg-white hover:bg-neutral-900'}`}
+                >
                   <div className="flex items-center space-x-3 mb-5">
-                    <div className="w-6 h-[1px] bg-black/30 group-hover:bg-white/40 group-hover:w-10 transition-all duration-500"></div>
-                    <h3 className="text-[14px] font-normal tracking-[0.04em] text-black group-hover:text-white transition-colors duration-500">R&D Methodology</h3>
+                    <div className={`w-6 h-[1px] transition-all duration-500 ${expandedAboutCard === 'methodology' ? 'bg-white/40 w-10' : 'bg-black/30 group-hover:bg-white/40 group-hover:w-10'}`} />
+                    <h3 className={`text-[14px] font-normal tracking-[0.04em] transition-colors duration-500 ${expandedAboutCard === 'methodology' ? 'text-white' : 'text-black group-hover:text-white'}`}>
+                      R&D Methodology
+                    </h3>
                   </div>
-                  <p className="text-[13px] font-light text-black/60 group-hover:text-white/70 leading-[1.7] transition-colors duration-500">
+                  <p className={`text-[13px] font-light leading-[1.7] transition-colors duration-500 ${expandedAboutCard === 'methodology' ? 'text-white/70' : 'text-black/60 group-hover:text-white/70'}`}>
                     Prototype, instrument, iterate. Empirical methodology that turns ambiguity into sustainable business outcomes.
                   </p>
-                </div>
-
+                  {expandedAboutCard === 'methodology' && (
+                    <p className="text-[13px] font-light text-white/70 leading-[1.7] mt-4">
+                      We establish a baseline, build a minimal prototype, then instrument and measure. Data guides the next iteration: no big-bang releases. This reduces risk and keeps outcomes aligned with your vision as requirements evolve.
+                    </p>
+                  )}
+                </button>
               </div>
-            </div>
+            </motion.div>
           </div>
 
         </div>
@@ -1087,7 +1107,7 @@ export default function Home() {
             </TextSplit>
           </div>
           
-          {/* Team content — true center of viewport */}
+          {/* Team content - true center of viewport */}
           <div className="absolute inset-0 flex items-center justify-center px-[4vw]">
             <div className="w-full max-w-[1020px]">
               <HoverSliderDemo />
@@ -1150,6 +1170,11 @@ export default function Home() {
                   type="email"
                   placeholder="Email address"
                   required
+                  className="w-full bg-transparent border-b border-black/15 focus:border-black px-0 py-2.5 text-[14px] font-light text-black placeholder:text-black/30 focus:outline-none transition-colors duration-300"
+                />
+                <input
+                  type="tel"
+                  placeholder="Phone number"
                   className="w-full bg-transparent border-b border-black/15 focus:border-black px-0 py-2.5 text-[14px] font-light text-black placeholder:text-black/30 focus:outline-none transition-colors duration-300"
                 />
                 <textarea
