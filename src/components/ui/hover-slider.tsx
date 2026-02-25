@@ -12,7 +12,7 @@ interface HoverSliderImageProps {
 	index: number
 	imageUrl: string
 }
-type HoverSliderProps = {}
+type HoverSliderProps = Record<string, never>
 interface HoverSliderContextValue {
 	activeSlide: number
 	changeSlide: (index: number) => void
