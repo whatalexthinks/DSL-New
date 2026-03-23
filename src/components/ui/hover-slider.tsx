@@ -12,6 +12,11 @@ interface HoverSliderImageProps {
 	index: number
 	imageUrl: string
 }
+interface HoverSliderVideoProps {
+	index: number
+	videoUrl: string
+	isVisible: boolean
+}
 type HoverSliderProps = Record<string, never>
 interface HoverSliderContextValue {
 	activeSlide: number
@@ -177,6 +182,37 @@ export const HoverSliderImage = React.forwardRef<HTMLImageElement, HTMLMotionPro
 )
 HoverSliderImage.displayName = "HoverSliderImage"
 
+export const HoverSliderVideo = React.forwardRef<HTMLVideoElement, HTMLMotionProps<"video"> & HoverSliderVideoProps>(
+	({ index, videoUrl, isVisible, className, ...props }, ref) => {
+		const { activeSlide } = useHoverSliderContext()
+		const show = activeSlide === index && isVisible
+		const internalRef = React.useRef<HTMLVideoElement>(null)
+		const videoRef = (ref as React.RefObject<HTMLVideoElement | null>) ?? internalRef
+
+		React.useEffect(() => {
+			const el = videoRef.current
+			if (!el) return
+			if (show) {
+				void el.play().catch(() => {})
+			} else {
+				el.pause()
+			}
+		}, [show, videoRef])
+
+		return (
+			<motion.video
+				className={cn("absolute inset-0 w-full h-full object-cover pointer-events-none", className)}
+				transition={{ duration: 0.35, ease: "easeInOut" }}
+				animate={{ opacity: show ? 1 : 0 }}
+				src={videoUrl}
+				ref={videoRef}
+				{...props}
+			/>
+		)
+	},
+)
+HoverSliderVideo.displayName = "HoverSliderVideo"
+
 const TEAM_MEMBERS = [
 	{
 		id: "alexander",
@@ -185,7 +221,8 @@ const TEAM_MEMBERS = [
 		description: "",
 		bio: "Alex leads client relationships and brand strategy at DSL. He has led large-scale, high-stakes programs across industries and brings that same discipline to every engagement: clear objectives, trusted partnerships, and outcomes that last. He bridges client vision and technical execution so we build the right thing, the right way.",
 		linkedIn: "https://www.linkedin.com/in/alexanderpermut/",
-		imageUrl: "/team/Alex-permut-3.jpg",
+		imageUrl: "https://res.cloudinary.com/dsdfgoqow/image/upload/v1774000851/Alex-permut-3_2_xgmefn.jpg",
+		hoverVideoUrl: "https://res.cloudinary.com/dsdfgoqow/video/upload/f_mp4,q_auto/v1774257629/Skeleton-Alex_gc5wfo.mp4",
 	},
 	{
 		id: "brian",
@@ -194,7 +231,7 @@ const TEAM_MEMBERS = [
 		description: "",
 		bio: "Brian leads our engineering practice, architecting full-stack systems and automation pipelines across web, mobile, and cloud. With deep expertise in Next.js, Node, and cloud-native architecture, he designs systems that scale from prototype to production with CI/CD, observability, and security built in.",
 		linkedIn: "https://www.linkedin.com/in/brianpermut/",
-		imageUrl: "/team/brian-permut-2.jpg",
+		imageUrl: "https://res.cloudinary.com/dsdfgoqow/image/upload/v1774000573/brian-permut-2_x6sq99.jpg",
 	},
 	{
 		id: "sanket",
@@ -203,7 +240,7 @@ const TEAM_MEMBERS = [
 		description: "",
 		bio: "Sanket is our machine learning engineer. He builds production ML systems, from NLP and forecasting models to retrieval-augmented generation, and brings academic rigor and production pragmatism to every AI system we ship.",
 		linkedIn: "https://www.linkedin.com/in/sanketdeshpande/",
-		imageUrl: "/team/Sanket.jpg",
+		imageUrl: "https://res.cloudinary.com/dsdfgoqow/image/upload/v1774000574/Sanket_qktvq0.jpg",
 	},
 	{
 		id: "connor",
@@ -212,8 +249,16 @@ const TEAM_MEMBERS = [
 		description: "",
 		bio: "Connor is a PhD candidate in applied physics and a Principal Investigator on a Nuclear Science User Facilities award. He has engineered novel experimental techniques, built Monte Carlo simulation models, and led design and instrumentation work at national labs and in industry. He brings that same rigor to DSL’s R&D and prototyping.",
 		linkedIn: "mailto:hello@digitalstudiolabs.com",
-		imageUrl:
-			"https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&h=800&q=80",
+		imageUrl: "https://res.cloudinary.com/dsdfgoqow/image/upload/v1774000570/ConnorH-gen3-w_hat_ssecil.jpg",
+	},
+	{
+		id: "max",
+		name: "Max Vermesch",
+		role: "Interactive Designer",
+		description: "",
+		bio: "Max is an interactive designer and specialist in the design and production of web experiences and interactive installations. With over a decade of experience across UX/UI design, full-stack web development, and creative coding, he helps DSL create projects at the intersection of design, technology, and user experience.",
+		linkedIn: "mailto:hello@digitalstudiolabs.com",
+		imageUrl: "https://res.cloudinary.com/dsdfgoqow/image/upload/v1774001509/Max-Vermesch-BW-Final_am3zp2.jpg",
 	},
 	{
 		id: "peter",
@@ -222,7 +267,7 @@ const TEAM_MEMBERS = [
 		description: "",
 		bio: "At DSL, Peter shapes revenue architecture for global brands and digital leaders. He builds full-funnel growth systems that connect strategy, performance, and product. Transforming traditional marketing into a compounding growth function.",
 		linkedIn: "mailto:hello@digitalstudiolabs.com",
-		imageUrl: "/team/Pete.png",
+		imageUrl: "https://res.cloudinary.com/dsdfgoqow/image/upload/v1774000579/Pete_dnhoqi.png",
 	},
 	{
 		id: "daniel",
@@ -231,7 +276,7 @@ const TEAM_MEMBERS = [
 		description: "",
 		bio: "Dany is our in-house marketing and social media expert, specializing in content strategy, performance advertising, influencer partnerships. Using analytics-driven optimisation to boost traffic, leads, and brand awareness.",
 		linkedIn: "mailto:hello@digitalstudiolabs.com",
-		imageUrl: "/team/daniel.png",
+		imageUrl: "https://res.cloudinary.com/dsdfgoqow/image/upload/v1774000571/19EC1BF4-D667-4A5E-AAEE-53365ACAED26_zs9xi5.jpg",
 	},
 ]
 
@@ -242,6 +287,21 @@ const LinkedInIcon = () => (
 )
 
 export function HoverSliderDemo() {
+	const [isImageHovered, setIsImageHovered] = React.useState(false)
+	const alexVideoRef = React.useRef<HTMLVideoElement>(null)
+
+	const handleImageHoverStart = React.useCallback(() => {
+		setIsImageHovered(true)
+	}, [])
+
+	const handleImageHoverEnd = React.useCallback(() => {
+		setIsImageHovered(false)
+		const video = alexVideoRef.current
+		if (!video) return
+		video.pause()
+		video.currentTime = 0
+	}, [])
+
 	return (
 		<HoverSlider className="w-full h-full flex items-center justify-center p-4 md:px-10 bg-transparent text-white">
 			<div className="grid grid-cols-1 md:grid-cols-[440px_1fr] items-center gap-8 md:gap-14 max-w-[1020px] mx-auto">
@@ -269,22 +329,44 @@ export function HoverSliderDemo() {
 				{/* Image + info column */}
 				<div className="flex flex-col order-1 md:order-2">
 					{/* Image with LinkedIn overlay */}
-					<div className="relative">
+					<div
+						className="relative"
+						onMouseEnter={handleImageHoverStart}
+						onMouseLeave={handleImageHoverEnd}
+					>
 						<HoverSliderImageWrap>
 							{TEAM_MEMBERS.map((member, index) => (
-								<div key={member.id}>
+								<div
+									key={member.id}
+									className="relative"
+								>
 									<HoverSliderImage
 										index={index}
 										imageUrl={member.imageUrl}
 										src={member.imageUrl}
 										alt={`${member.name} - ${member.role}`}
 										className={cn(
-											"w-full h-auto max-h-[320px] md:max-h-[400px] object-cover rounded-lg",
-											member.id === "open-role" ? "grayscale opacity-70" : ""
+											"w-full aspect-square max-h-[420px] md:max-h-[500px] object-cover rounded-xl",
+											member.id === "open-role" ? "grayscale opacity-70" : "",
+											member.id === "connor" ? "object-[center_15%]" : ""
 										)}
 										loading="eager"
 										decoding="async"
 									/>
+								{member.id === "alexander" && member.hoverVideoUrl ? (
+									<HoverSliderVideo
+										ref={alexVideoRef}
+										index={index}
+										videoUrl={member.hoverVideoUrl}
+										isVisible={isImageHovered}
+										muted
+										loop
+										playsInline
+										preload="metadata"
+										className="aspect-square max-h-[420px] md:max-h-[500px] rounded-xl"
+										aria-hidden
+									/>
+								) : null}
 								</div>
 							))}
 						</HoverSliderImageWrap>

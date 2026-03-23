@@ -453,96 +453,119 @@ const DSLLetter: React.FC<DSLLetterProps> = ({ letter }) => {
   );
 };
 
-// Contact section mosaic: real studio/work imagery (less stock, more relevant to building products)
-const DESIGN_IMAGES = [
+// Contact ("Let's create") mosaic: 5 Cloudinary portfolio tiles + 7 filler photos (candid / build-focused, not glossy stock)
+const WORK_MOSAIC_IMAGES = [
   {
-    src: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&h=600",
-    alt: "Code editor",
-    aspectRatio: "aspect-[4/3]",
-    width: 800,
-    height: 600,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&h=800",
-    alt: "Development",
-    aspectRatio: "aspect-[3/4]",
-    width: 600,
-    height: 800,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&h=450",
-    alt: "Workspace",
+    src: "https://res.cloudinary.com/dsdfgoqow/image/upload/f_auto,q_auto,w_1200/v1773841883/Theforce-scs_jstkme.jpg",
+    alt: "The Force — product screenshot",
     aspectRatio: "aspect-[16/9]",
-    width: 800,
-    height: 450,
+    width: 1200,
+    height: 675,
   },
   {
-    src: "https://images.unsplash.com/photo-1517180102446-f3ece451e9d8?auto=format&fit=crop&w=600&h=800",
-    alt: "Desk and laptop",
+    src: "https://res.cloudinary.com/dsdfgoqow/image/upload/f_auto,q_auto,w_900/v1773841961/Remindpay-dash-scs_vibo92.jpg",
+    alt: "Remindpay — dashboard",
     aspectRatio: "aspect-[3/4]",
-    width: 600,
-    height: 800,
+    width: 900,
+    height: 1200,
   },
   {
-    src: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&h=600",
-    alt: "Laptop and notes",
+    src: "https://res.cloudinary.com/dsdfgoqow/image/upload/f_auto,q_auto,w_1000/v1773841834/Untitled_4_fopjsf.jpg",
+    alt: "Studio work sample",
     aspectRatio: "aspect-[4/3]",
-    width: 800,
-    height: 600,
+    width: 1000,
+    height: 750,
   },
   {
-    src: "https://images.unsplash.com/photo-1551650975-87deedd944c3?auto=format&fit=crop&w=600&h=800",
-    alt: "Laptop work",
-    aspectRatio: "aspect-[3/4]",
-    width: 600,
-    height: 800,
-  },
-];
-
-const RIGHT_COLUMN_IMAGES = [
-  {
-    src: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&h=450",
-    alt: "Collaboration",
-    aspectRatio: "aspect-[16/9]",
-    width: 800,
-    height: 450,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1558403194-611308249627?auto=format&fit=crop&w=600&h=800",
-    alt: "Whiteboard and planning",
-    aspectRatio: "aspect-[3/4]",
-    width: 600,
-    height: 800,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1542744094-24638eff58bb?auto=format&fit=crop&w=800&h=600",
-    alt: "Team at computer",
-    aspectRatio: "aspect-[4/3]",
-    width: 800,
-    height: 600,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1551431009-a802eeec77b1?auto=format&fit=crop&w=600&h=800",
-    alt: "Discussion",
-    aspectRatio: "aspect-[3/4]",
-    width: 600,
-    height: 800,
-  },
-  {
-    src: "https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=800&h=480",
-    alt: "Office",
+    src: "https://res.cloudinary.com/dsdfgoqow/image/upload/f_auto,q_auto,w_1200/v1773841765/remindpay-SCS_rnvn6w.jpg",
+    alt: "Remindpay — interface",
     aspectRatio: "aspect-[5/3]",
-    width: 800,
-    height: 480,
+    width: 1200,
+    height: 720,
   },
   {
-    src: "https://images.unsplash.com/photo-1553877522-43269d4ea984?auto=format&fit=crop&w=800&h=600",
-    alt: "Design and build",
+    src: "https://res.cloudinary.com/dsdfgoqow/image/upload/f_auto,q_auto,w_900/v1773841563/JM_Website_Pic_uix4nz.jpg",
+    alt: "JM — website",
+    aspectRatio: "aspect-[3/4]",
+    width: 900,
+    height: 1200,
+  },
+]
+
+/** Filler imagery until more client shots arrive: low-key workspaces, real build context */
+const MOSAIC_STOCK_IMAGES = [
+  {
+    src: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80",
+    alt: "Engineering — shipping code",
+    aspectRatio: "aspect-[16/9]",
+    width: 1000,
+    height: 563,
+  },
+  {
+    src: "https://images.unsplash.com/photo-1531403009284-440f080d781e?auto=format&fit=crop&w=900&q=80",
+    alt: "Product — sketches and iteration",
+    aspectRatio: "aspect-[3/4]",
+    width: 900,
+    height: 1200,
+  },
+  {
+    src: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1000&q=80",
+    alt: "Team — working session",
     aspectRatio: "aspect-[4/3]",
-    width: 800,
+    width: 1000,
+    height: 750,
+  },
+  {
+    src: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80",
+    alt: "Deep work at the desk",
+    aspectRatio: "aspect-[3/4]",
+    width: 900,
+    height: 1200,
+  },
+  {
+    src: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=80",
+    alt: "Build — laptop and tooling",
+    aspectRatio: "aspect-[16/9]",
+    width: 1000,
+    height: 563,
+  },
+  {
+    src: "https://images.unsplash.com/photo-1587620962725-abab7fe55159?auto=format&fit=crop&w=1000&q=80",
+    alt: "IDE — focus mode",
+    aspectRatio: "aspect-[5/3]",
+    width: 1000,
     height: 600,
   },
-];
+  {
+    src: "https://images.unsplash.com/photo-1573164713714-d95e436ab8d6?auto=format&fit=crop&w=1000&q=80",
+    alt: "Engineer at work — multiple displays",
+    aspectRatio: "aspect-[4/3]",
+    width: 1000,
+    height: 750,
+  },
+]
+
+/** Left (scrolls down): 3 portfolio + 3 stock */
+const DESIGN_IMAGES = [
+  WORK_MOSAIC_IMAGES[0],
+  WORK_MOSAIC_IMAGES[1],
+  WORK_MOSAIC_IMAGES[2],
+  MOSAIC_STOCK_IMAGES[0],
+  MOSAIC_STOCK_IMAGES[1],
+  MOSAIC_STOCK_IMAGES[2],
+]
+
+/**
+ * Right (scrolls up): 2 portfolio + 4 stock, mixed tile shapes so it doesn’t mirror the left strip
+ */
+const RIGHT_COLUMN_IMAGES = [
+  { ...WORK_MOSAIC_IMAGES[3], aspectRatio: "aspect-[16/9]", width: 1200, height: 675 },
+  { ...WORK_MOSAIC_IMAGES[4], aspectRatio: "aspect-[4/3]", width: 1000, height: 750 },
+  { ...MOSAIC_STOCK_IMAGES[3], aspectRatio: "aspect-[16/9]", width: 1000, height: 563 },
+  { ...MOSAIC_STOCK_IMAGES[4], aspectRatio: "aspect-[3/4]", width: 900, height: 1200 },
+  { ...MOSAIC_STOCK_IMAGES[5], aspectRatio: "aspect-[3/4]", width: 900, height: 1200 },
+  MOSAIC_STOCK_IMAGES[6],
+]
 
 const ImageMosaic: React.FC<ImageMosaicProps> = ({ className }) => {
   const leftColumnRef = React.useRef<HTMLDivElement>(null);
@@ -831,6 +854,19 @@ export default function Home() {
   // About section expandable cards
   const [expandedAboutCard, setExpandedAboutCard] = useState<'technical' | 'methodology' | null>(null);
 
+  // Work / AlexBox: hide \work label when 3D scene is in immersive mode
+  const [workAlexboxImmersive, setWorkAlexboxImmersive] = useState(false);
+  useEffect(() => {
+    const h = (e: Event) => {
+      const ce = e as CustomEvent<{ active: boolean }>;
+      if (ce.detail && typeof ce.detail.active === "boolean") {
+        setWorkAlexboxImmersive(ce.detail.active);
+      }
+    };
+    window.addEventListener("dsl-alexbox-immersive", h);
+    return () => window.removeEventListener("dsl-alexbox-immersive", h);
+  }, []);
+
   // Typing animation state
   const [currentWordIndex, setCurrentWordIndex] = useState(0);
   const [currentText, setCurrentText] = useState('');
@@ -1070,13 +1106,18 @@ export default function Home() {
 
       {/* Section 3: About Us content card */}
       <section id="companies" className="section-container">
-        <div className="relative w-full h-full bg-white">
+        <div className="relative w-full h-full">
           {/* \work label in top left corner */}
-          <div className="absolute left-[4vw] top-[4rem] z-30">
+          <div
+            className={cn(
+              "absolute left-[4vw] top-[4rem] z-30 transition-opacity duration-500",
+              workAlexboxImmersive ? "opacity-0 pointer-events-none" : "opacity-100",
+            )}
+          >
             <TextSplit
-              className="text-[clamp(12px,1.4vw,18px)] font-mono text-black/30 tracking-[0.1em]"
-              topClassName="text-black/30"
-              bottomClassName="text-black/30"
+              className="text-[clamp(12px,1.4vw,18px)] font-mono text-black/35 tracking-[0.1em]"
+              topClassName="text-black/35"
+              bottomClassName="text-black/35"
               maxMove={40}
               falloff={0.3}
             >

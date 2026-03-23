@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { motion, useMotionValue } from "framer-motion";
+import { isTrustedAlexboxMessage } from "@/lib/alexbox-messages";
 
 export default function CustomCursor() {
   const x = useMotionValue(-100);
@@ -27,10 +28,10 @@ export default function CustomCursor() {
     return false;
   };
 
-  const updateRingColour = (clientX: number, clientY: number) => {
+  const updateRingColour = (clientX: number, clientY: number, skipThrottle = false) => {
     const now = Date.now();
-    if (now - lastUpdateRef.current < 50) return;
-    lastUpdateRef.current = now;
+    if (!skipThrottle && now - lastUpdateRef.current < 50) return;
+    if (!skipThrottle) lastUpdateRef.current = now;
 
     const useWhiteRing = isOverBlackSection(clientX, clientY);
     const decidedColor = useWhiteRing ? "#ffffff" : "#000000";
@@ -53,7 +54,23 @@ export default function CustomCursor() {
       if (lx >= 0 && ly >= 0) updateRingColour(lx, ly);
     };
 
+    const handleIframeCursorMessage = (e: MessageEvent) => {
+      const d = e.data as { source?: string; type?: string; x?: number; y?: number };
+      if (!d || d.source !== "alexbox" || d.type !== "cursor") return;
+      if (typeof d.x !== "number" || typeof d.y !== "number") return;
+
+      const trusted = typeof window !== "undefined" ? window.__DSL_ALEXBOX_SOURCE : null;
+      if (trusted != null && e.source !== trusted) return;
+      if (trusted == null && !isTrustedAlexboxMessage(e)) return;
+
+      lastPos.current = { x: d.x, y: d.y };
+      x.set(d.x - 16);
+      y.set(d.y - 16);
+      updateRingColour(d.x, d.y, true);
+    };
+
     window.addEventListener("mousemove", handleMove, { passive: true });
+    window.addEventListener("message", handleIframeCursorMessage);
     window.addEventListener("scroll", refreshRingColor, { passive: true });
     window.addEventListener("resize", refreshRingColor, { passive: true });
 
@@ -73,6 +90,7 @@ export default function CustomCursor() {
     return () => {
       clearTimeout(t);
       window.removeEventListener("mousemove", handleMove);
+      window.removeEventListener("message", handleIframeCursorMessage);
       window.removeEventListener("scroll", refreshRingColor);
       window.removeEventListener("resize", refreshRingColor);
       scrollContainer?.removeEventListener("scroll", refreshRingColor);
