@@ -62,7 +62,7 @@ export const EvervaultBackground = () => {
     }
     window.addEventListener("mousemove", handleMouseMove)
     return () => window.removeEventListener("mousemove", handleMouseMove)
-  }, [])
+  }, [mouseX, mouseY])
 
   return (
     <div ref={containerRef} className="absolute inset-0 bg-[#F8F9FA] overflow-hidden">

@@ -57,9 +57,9 @@ export const HoverSlider = React.forwardRef<HTMLDivElement, React.HTMLAttributes
 HoverSlider.displayName = "HoverSlider"
 
 const WordStaggerHover = React.forwardRef<HTMLSpanElement, React.HTMLAttributes<HTMLSpanElement>>(
-	({ children, className, ...props }, ref) => {
+	({ children, ...props }, ref) => {
 		return (
-			<span className={cn("relative inline-block origin-bottom overflow-hidden")} {...props}>
+			<span ref={ref} className={cn("relative inline-block origin-bottom overflow-hidden")} {...props}>
 				{children}
 			</span>
 		)
@@ -70,7 +70,7 @@ WordStaggerHover.displayName = "WordStaggerHover"
 export const TextStaggerHover = React.forwardRef<
 	HTMLElement,
 	React.HTMLAttributes<HTMLElement> & TextStaggerHoverProps
->(({ text, index, children, className, ...props }, ref) => {
+>(({ text, index, className, ...props }, ref) => {
 	const { activeSlide, changeSlide } = useHoverSliderContext()
 	const { characters } = splitText(text)
 	const isActive = activeSlide === index
@@ -161,7 +161,7 @@ export const HoverSliderImageWrap = React.forwardRef<HTMLDivElement, React.HTMLA
 HoverSliderImageWrap.displayName = "HoverSliderImageWrap"
 
 export const HoverSliderImage = React.forwardRef<HTMLImageElement, HTMLMotionProps<"img"> & HoverSliderImageProps>(
-	({ index, imageUrl, children, className, ...props }, ref) => {
+	({ index, className, ...props }, ref) => {
 		const { activeSlide } = useHoverSliderContext()
 		return (
 			<motion.img

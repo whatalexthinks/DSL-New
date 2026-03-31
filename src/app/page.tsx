@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { motion, useMotionValue, useMotionTemplate } from 'framer-motion';
 import { EvervaultBackground } from '@/components/ui/evervault-background';
 import { HoverSliderDemo } from '@/components/ui/hover-slider';
@@ -14,15 +14,14 @@ function cn(...classes: (string | undefined | null | boolean)[]): string {
 const CHARACTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0011001100110011"
 const TYPING_WORDS = ['Software', 'Systems', 'Impact']
 
+const SCOREBOARD_WORDS = ["DIGITAL", "STUDIO", "LABS"]
+const SCOREBOARD_LETTERS = SCOREBOARD_WORDS.join(" ").split("")
+
 function ScoreboardHeader({ className = "" }: { className?: string }) {
-  // Convert letters to words with spaces: DIGITAL STUDIO LABS
-  const words = ["DIGITAL", "STUDIO", "LABS"]
-  const allLetters = words.join(" ").split("")
-  
-  const [displayText, setDisplayText] = useState([...allLetters])
+  const [displayText, setDisplayText] = useState([...SCOREBOARD_LETTERS])
   const animationRef = useRef<{ [key: string]: NodeJS.Timeout }>({})
 
-  const startAnimation = () => {
+  const startAnimation = useCallback(() => {
     // Clear any existing animations
     Object.values(animationRef.current).forEach((timeout) => clearTimeout(timeout))
     animationRef.current = {}
@@ -32,7 +31,7 @@ function ScoreboardHeader({ className = "" }: { className?: string }) {
     const letterDuration = 1200 // How long each letter takes to settle
 
     // Animate all letters
-    allLetters.forEach((targetChar, index) => {
+    SCOREBOARD_LETTERS.forEach((targetChar, index) => {
       // Skip spaces - they stay as spaces
       if (targetChar === " ") {
         setDisplayText((prev) => {
@@ -78,7 +77,7 @@ function ScoreboardHeader({ className = "" }: { className?: string }) {
       // Start the animation
       requestAnimationFrame(animate)
     })
-  }
+  }, [])
 
   const handleMouseEnter = () => {
     startAnimation()
@@ -87,7 +86,7 @@ function ScoreboardHeader({ className = "" }: { className?: string }) {
   useEffect(() => {
     const timer = setTimeout(() => startAnimation(), 600);
     return () => clearTimeout(timer);
-  }, []);
+  }, [startAnimation]);
 
   return (
     <div 

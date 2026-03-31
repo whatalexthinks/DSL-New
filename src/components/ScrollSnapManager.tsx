@@ -4,7 +4,6 @@ import { useEffect } from 'react'
 
 export default function ScrollSnapManager() {
   useEffect(() => {
-    let isScrolling = false
     let scrollTimeout: NodeJS.Timeout
     let isAnimating = false
     let wheelCooldownUntil = 0
@@ -17,13 +16,8 @@ export default function ScrollSnapManager() {
       // Clear existing timeout
       clearTimeout(scrollTimeout)
       
-      // Set scrolling flag
-      isScrolling = true
-      
-      if (isAnimating) return // ignore intermediate events while animating
-      // Debounce scroll end detection
+      if (isAnimating) return
       scrollTimeout = setTimeout(() => {
-        isScrolling = false
         snapToNearestSection()
       }, 150)
     }
