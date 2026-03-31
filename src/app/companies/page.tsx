@@ -45,7 +45,7 @@ export default function CompaniesPage() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
         >
-          <a href="/" className="text-[12px] font-light tracking-[0.08em] uppercase text-black/40 hover:text-black transition-colors duration-300 mb-10 inline-block">&larr; Back to Home</a>
+          <Link href="/" className="text-[12px] font-light tracking-[0.08em] uppercase text-black/40 hover:text-black transition-colors duration-300 mb-10 inline-block">&larr; Back to Home</Link>
           <h1 className="text-[clamp(48px,8vw,96px)] font-extralight text-black leading-[0.9] tracking-[-0.02em] mb-8">
             What We Build
           </h1>

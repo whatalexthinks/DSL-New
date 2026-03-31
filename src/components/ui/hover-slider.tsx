@@ -17,7 +17,7 @@ interface HoverSliderVideoProps {
 	videoUrl: string
 	isVisible: boolean
 }
-type HoverSliderProps = Record<string, never>
+type HoverSliderProps = { children?: React.ReactNode }
 interface HoverSliderContextValue {
 	activeSlide: number
 	changeSlide: (index: number) => void
@@ -41,13 +41,15 @@ function useHoverSliderContext() {
 	return context
 }
 
-export const HoverSlider = React.forwardRef<HTMLElement, React.HTMLAttributes<HTMLElement> & HoverSliderProps>(
-	({ children, className, ...props }, ref) => {
+export const HoverSlider = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDivElement> & HoverSliderProps>(
+	({ children, className }, ref) => {
 		const [activeSlide, setActiveSlide] = React.useState<number>(0)
 		const changeSlide = React.useCallback((index: number) => setActiveSlide(index), [setActiveSlide])
 		return (
 			<HoverSliderContext.Provider value={{ activeSlide, changeSlide }}>
-				<div className={className}>{children}</div>
+				<div ref={ref} className={className}>
+					{children}
+				</div>
 			</HoverSliderContext.Provider>
 		)
 	},
@@ -182,30 +184,60 @@ export const HoverSliderImage = React.forwardRef<HTMLImageElement, HTMLMotionPro
 )
 HoverSliderImage.displayName = "HoverSliderImage"
 
+function assignVideoRef(
+	ref: React.ForwardedRef<HTMLVideoElement>,
+	node: HTMLVideoElement | null,
+	internal: React.MutableRefObject<HTMLVideoElement | null>,
+) {
+	internal.current = node
+	if (typeof ref === "function") {
+		ref(node)
+	} else if (ref) {
+		ref.current = node
+	}
+}
+
 export const HoverSliderVideo = React.forwardRef<HTMLVideoElement, HTMLMotionProps<"video"> & HoverSliderVideoProps>(
 	({ index, videoUrl, isVisible, className, ...props }, ref) => {
 		const { activeSlide } = useHoverSliderContext()
 		const show = activeSlide === index && isVisible
-		const internalRef = React.useRef<HTMLVideoElement>(null)
-		const videoRef = (ref as React.RefObject<HTMLVideoElement | null>) ?? internalRef
+		const internalRef = React.useRef<HTMLVideoElement | null>(null)
+
+		const setRefs = React.useCallback(
+			(node: HTMLVideoElement | null) => {
+				assignVideoRef(ref, node, internalRef)
+			},
+			[ref],
+		)
+
+		const tryPlay = React.useCallback(() => {
+			const el = internalRef.current
+			if (!el || !show) return
+			void el.play().catch(() => {})
+		}, [show])
 
 		React.useEffect(() => {
-			const el = videoRef.current
+			const el = internalRef.current
 			if (!el) return
 			if (show) {
 				void el.play().catch(() => {})
 			} else {
 				el.pause()
+				el.currentTime = 0
 			}
-		}, [show, videoRef])
+		}, [show])
 
 		return (
 			<motion.video
-				className={cn("absolute inset-0 w-full h-full object-cover pointer-events-none", className)}
+				className={cn(
+					"absolute inset-0 z-[1] w-full h-full object-cover pointer-events-none",
+					className,
+				)}
 				transition={{ duration: 0.35, ease: "easeInOut" }}
 				animate={{ opacity: show ? 1 : 0 }}
 				src={videoUrl}
-				ref={videoRef}
+				ref={setRefs}
+				onCanPlay={tryPlay}
 				{...props}
 			/>
 		)
@@ -222,7 +254,7 @@ const TEAM_MEMBERS = [
 		bio: "Alex leads client relationships and brand strategy at DSL. He has led large-scale, high-stakes programs across industries and brings that same discipline to every engagement: clear objectives, trusted partnerships, and outcomes that last. He bridges client vision and technical execution so we build the right thing, the right way.",
 		linkedIn: "https://www.linkedin.com/in/alexanderpermut/",
 		imageUrl: "https://res.cloudinary.com/dsdfgoqow/image/upload/v1774000851/Alex-permut-3_2_xgmefn.jpg",
-		hoverVideoUrl: "https://res.cloudinary.com/dsdfgoqow/video/upload/f_mp4,q_auto/v1774257629/Skeleton-Alex_gc5wfo.mp4",
+		hoverVideoUrl: "https://res.cloudinary.com/dsdfgoqow/video/upload/f_mp4,q_auto/v1774264706/Alex-skele-blk_mcvowz.mov",
 	},
 	{
 		id: "brian",
@@ -268,6 +300,8 @@ const TEAM_MEMBERS = [
 		bio: "At DSL, Peter shapes revenue architecture for global brands and digital leaders. He builds full-funnel growth systems that connect strategy, performance, and product. Transforming traditional marketing into a compounding growth function.",
 		linkedIn: "mailto:hello@digitalstudiolabs.com",
 		imageUrl: "https://res.cloudinary.com/dsdfgoqow/image/upload/v1774000579/Pete_dnhoqi.png",
+		hoverVideoUrl:
+			"https://res.cloudinary.com/dsdfgoqow/video/upload/f_mp4,q_auto/v1774264706/Peter-skeleton_exwi8z.mp4",
 	},
 	{
 		id: "daniel",
@@ -277,6 +311,8 @@ const TEAM_MEMBERS = [
 		bio: "Dany is our in-house marketing and social media expert, specializing in content strategy, performance advertising, influencer partnerships. Using analytics-driven optimisation to boost traffic, leads, and brand awareness.",
 		linkedIn: "mailto:hello@digitalstudiolabs.com",
 		imageUrl: "https://res.cloudinary.com/dsdfgoqow/image/upload/v1774000571/19EC1BF4-D667-4A5E-AAEE-53365ACAED26_zs9xi5.jpg",
+		hoverVideoUrl:
+			"https://res.cloudinary.com/dsdfgoqow/video/upload/f_mp4,q_auto/v1774265502/Dany-skele_hpbkpq.mp4",
 	},
 ]
 
@@ -288,7 +324,7 @@ const LinkedInIcon = () => (
 
 export function HoverSliderDemo() {
 	const [isImageHovered, setIsImageHovered] = React.useState(false)
-	const alexVideoRef = React.useRef<HTMLVideoElement>(null)
+	const videoRefs = React.useRef<Record<string, HTMLVideoElement | null>>({})
 
 	const handleImageHoverStart = React.useCallback(() => {
 		setIsImageHovered(true)
@@ -296,10 +332,11 @@ export function HoverSliderDemo() {
 
 	const handleImageHoverEnd = React.useCallback(() => {
 		setIsImageHovered(false)
-		const video = alexVideoRef.current
-		if (!video) return
-		video.pause()
-		video.currentTime = 0
+		for (const el of Object.values(videoRefs.current)) {
+			if (!el) continue
+			el.pause()
+			el.currentTime = 0
+		}
 	}, [])
 
 	return (
@@ -330,15 +367,17 @@ export function HoverSliderDemo() {
 				<div className="flex flex-col order-1 md:order-2">
 					{/* Image with LinkedIn overlay */}
 					<div
-						className="relative"
-						onMouseEnter={handleImageHoverStart}
-						onMouseLeave={handleImageHoverEnd}
+						className="relative touch-manipulation"
+						onPointerEnter={handleImageHoverStart}
+						onPointerLeave={handleImageHoverEnd}
 					>
 						<HoverSliderImageWrap>
 							{TEAM_MEMBERS.map((member, index) => (
+								<HoverSliderContext.Consumer key={member.id}>
+								{(ctx) => (
 								<div
-									key={member.id}
 									className="relative"
+									style={{ zIndex: ctx?.activeSlide === index ? 2 : 0 }}
 								>
 									<HoverSliderImage
 										index={index}
@@ -346,28 +385,32 @@ export function HoverSliderDemo() {
 										src={member.imageUrl}
 										alt={`${member.name} - ${member.role}`}
 										className={cn(
-											"w-full aspect-square max-h-[420px] md:max-h-[500px] object-cover rounded-xl",
+											"relative z-0 w-full aspect-square max-h-[420px] md:max-h-[500px] object-cover rounded-xl",
 											member.id === "open-role" ? "grayscale opacity-70" : "",
-											member.id === "connor" ? "object-[center_15%]" : ""
+											member.id === "connor" ? "object-[center_15%]" : "",
 										)}
 										loading="eager"
 										decoding="async"
 									/>
-								{member.id === "alexander" && member.hoverVideoUrl ? (
-									<HoverSliderVideo
-										ref={alexVideoRef}
-										index={index}
-										videoUrl={member.hoverVideoUrl}
-										isVisible={isImageHovered}
-										muted
-										loop
-										playsInline
-										preload="metadata"
-										className="aspect-square max-h-[420px] md:max-h-[500px] rounded-xl"
-										aria-hidden
-									/>
-								) : null}
+									{"hoverVideoUrl" in member && member.hoverVideoUrl ? (
+										<HoverSliderVideo
+											ref={(node) => {
+												videoRefs.current[member.id] = node
+											}}
+											index={index}
+											videoUrl={member.hoverVideoUrl}
+											isVisible={isImageHovered}
+											muted
+											loop
+											playsInline
+											preload={isImageHovered ? "auto" : "metadata"}
+											className="aspect-square max-h-[420px] md:max-h-[500px] rounded-xl"
+											aria-hidden
+										/>
+									) : null}
 								</div>
+								)}
+								</HoverSliderContext.Consumer>
 							))}
 						</HoverSliderImageWrap>
 

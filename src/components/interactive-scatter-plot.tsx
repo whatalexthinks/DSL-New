@@ -21,7 +21,7 @@ export function InteractiveScatterPlot() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const containerRef = useRef<HTMLDivElement>(null)
   const [models, setModels] = useState<ForecastModel[]>([])
-  const animationRef = useRef<number>()
+  const animationRef = useRef<number | null>(null)
   const isVisibleRef = useRef(true)
 
   useEffect(() => {

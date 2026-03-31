@@ -32,38 +32,36 @@ export default function ScrollSnapManager() {
       const scrollContainer = document.querySelector('.scroll-container') as HTMLElement
       if (!scrollContainer) return
 
-      const sections = scrollContainer.querySelectorAll('section')
+      const sectionEls = Array.from(scrollContainer.querySelectorAll("section")) as HTMLElement[]
       const scrollTop = scrollContainer.scrollTop
-      const containerHeight = scrollContainer.clientHeight
 
       let nearestSection: HTMLElement | null = null
       let minDistance = Infinity
 
-      sections.forEach((section) => {
-        const sectionTop = (section as HTMLElement).offsetTop
+      for (const section of sectionEls) {
+        const sectionTop = section.offsetTop
         const distance = Math.abs(scrollTop - sectionTop)
-        
         if (distance < minDistance) {
           minDistance = distance
-          nearestSection = section as HTMLElement
+          nearestSection = section
         }
-      })
+      }
 
-      if (nearestSection && minDistance > 10) {
-        // Smooth scroll to the nearest section
+      if (nearestSection !== null && minDistance > 10) {
         scrollContainer.scrollTo({
           top: nearestSection.offsetTop,
-          behavior: 'smooth'
+          behavior: "smooth",
         })
       }
     }
 
-    const handleWheel = (e: WheelEvent) => {
+    const handleWheel = (e: Event) => {
+      const wheel = e as WheelEvent
       const scrollContainer = document.querySelector('.scroll-container') as HTMLElement
       if (!scrollContainer) return
 
       // Prevent default to control scroll behavior
-      e.preventDefault()
+      wheel.preventDefault()
 
       // Ignore wheel while animating or within cooldown to avoid skipping multiple sections
       const now = Date.now()
@@ -73,7 +71,7 @@ export default function ScrollSnapManager() {
 
       // Apply a larger deadzone and use sign only to reduce overshooting
       const DEADZONE = 80
-      const delta = Math.abs(e.deltaY) < DEADZONE ? 0 : Math.sign(e.deltaY)
+      const delta = Math.abs(wheel.deltaY) < DEADZONE ? 0 : Math.sign(wheel.deltaY)
       if (delta === 0) return
       const sections = Array.from(scrollContainer.querySelectorAll('section')) as HTMLElement[]
       const scrollTop = scrollContainer.scrollTop
@@ -164,10 +162,10 @@ export default function ScrollSnapManager() {
     }
 
     // Add event listeners
-    const scrollContainer = document.querySelector('.scroll-container')
+    const scrollContainer = document.querySelector(".scroll-container") as HTMLElement | null
     if (scrollContainer) {
-      scrollContainer.addEventListener('scroll', handleScroll, { passive: true })
-      scrollContainer.addEventListener('wheel', handleWheel, { passive: false })
+      scrollContainer.addEventListener("scroll", handleScroll, { passive: true })
+      scrollContainer.addEventListener("wheel", handleWheel, { passive: false })
       document.addEventListener('keydown', handleKeyDown)
     }
 
