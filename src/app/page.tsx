@@ -816,7 +816,7 @@ const DSLAnimation = () => {
   const letters = ["D", "S", "L"];
 
   return (
-    <div className="absolute left-[3rem] top-[3rem] z-30 md:left-[3rem] md:top-[3rem] sm:left-[2rem] sm:top-[2rem] xs:left-[1.5rem] xs:top-[1.5rem]">
+    <div className="absolute left-4 top-4 md:left-[3rem] md:top-[3rem] z-30">
       <div className="relative w-[180px] h-[180px]">
         {letters.map((letter, index) => (
           <motion.div
@@ -1023,9 +1023,9 @@ export default function Home() {
           {/* Main content area */}
           <div className="absolute inset-0 flex flex-col">
             {/* Top section - Body copy centered, wide block (wider than tall) */}
-            <div className="h-[58%] bg-black flex items-center justify-center px-[6vw]">
+            <div className="h-[60%] md:h-[58%] bg-black flex items-center justify-center px-5 md:px-[6vw]">
               <div className="text-center w-full max-w-[min(70rem,88vw)] flex items-center justify-center">
-                <p className="text-[clamp(15px,1.6vw,19px)] font-light text-white/90 leading-[1.75] tracking-wide">
+                <p className="text-[clamp(13px,1.6vw,19px)] font-light text-white/90 leading-[1.65] md:leading-[1.75] tracking-wide">
                   We believe the best technical foundations are built on trust, not just code. Digital Studio Labs is a specialized partner for founders who need more than a standard development shop. We are the bridge between ambitious concepts and production-ready reality. By viewing code as a craft and partnerships as a long-term investment, we eliminate technical debt before it starts. Whether we are architecting AI automation or custom web platforms, we treat your baseline as our own. We ship with a level of care and empirical rigor that ensures your vision is built to scale.
                 </p>
               </div>
@@ -1033,13 +1033,13 @@ export default function Home() {
 
             {/* Bottom section - Image left, cards right; whole row height expands when a card is open */}
             <motion.div
-              className="flex min-h-0"
+              className="flex flex-col md:flex-row min-h-0"
               initial={false}
               animate={{ height: expandedAboutCard ? '58%' : '42%' }}
               transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
             >
-              {/* Left - Abstract image */}
-              <div className="w-[50%] h-full relative overflow-hidden shrink-0">
+              {/* Left - Abstract image (hidden on mobile to save space) */}
+              <div className="hidden md:block w-[50%] h-full relative overflow-hidden shrink-0">
                 <Image
                   src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&h=800"
                   alt="Digital network visualization"
@@ -1052,13 +1052,13 @@ export default function Home() {
               </div>
 
               {/* Right - Two expandable cards */}
-              <div className="w-[50%] h-full flex min-h-0">
+              <div className="w-full md:w-[50%] h-full flex flex-col md:flex-row min-h-0">
                 <button
                   type="button"
                   onClick={() => setExpandedAboutCard((c) => (c === 'technical' ? null : 'technical'))}
-                  className={`w-[50%] h-full flex flex-col justify-center px-8 py-6 text-left transition-colors duration-500 group cursor-pointer border-0 ${expandedAboutCard === 'technical' ? 'bg-neutral-900' : 'bg-white hover:bg-neutral-900'}`}
+                  className={`w-full md:w-[50%] flex-1 md:flex-initial md:h-full flex flex-col justify-center px-5 py-3 md:px-8 md:py-6 text-left transition-colors duration-500 group cursor-pointer border-0 ${expandedAboutCard === 'technical' ? 'bg-neutral-900' : 'bg-white hover:bg-neutral-900'}`}
                 >
-                  <div className="flex items-center space-x-3 mb-5">
+                  <div className="flex items-center space-x-3 mb-2 md:mb-5">
                     <div className={`w-6 h-[1px] transition-all duration-500 ${expandedAboutCard === 'technical' ? 'bg-white/40 w-10' : 'bg-black/30 group-hover:bg-white/40 group-hover:w-10'}`} />
                     <h3 className={`text-[14px] font-normal tracking-[0.04em] transition-colors duration-500 ${expandedAboutCard === 'technical' ? 'text-white' : 'text-black group-hover:text-white'}`}>
                       Technical Excellence
@@ -1074,14 +1074,14 @@ export default function Home() {
                   )}
                 </button>
 
-                <div className="w-[0.5px] h-full bg-neutral-200 shrink-0" />
+                <div className="h-[0.5px] md:h-full w-full md:w-[0.5px] bg-neutral-200 shrink-0" />
 
                 <button
                   type="button"
                   onClick={() => setExpandedAboutCard((c) => (c === 'methodology' ? null : 'methodology'))}
-                  className={`w-[50%] h-full flex flex-col justify-center px-8 py-6 text-left transition-colors duration-500 group cursor-pointer border-0 ${expandedAboutCard === 'methodology' ? 'bg-neutral-900' : 'bg-white hover:bg-neutral-900'}`}
+                  className={`w-full md:w-[50%] flex-1 md:flex-initial md:h-full flex flex-col justify-center px-5 py-3 md:px-8 md:py-6 text-left transition-colors duration-500 group cursor-pointer border-0 ${expandedAboutCard === 'methodology' ? 'bg-neutral-900' : 'bg-white hover:bg-neutral-900'}`}
                 >
-                  <div className="flex items-center space-x-3 mb-5">
+                  <div className="flex items-center space-x-3 mb-2 md:mb-5">
                     <div className={`w-6 h-[1px] transition-all duration-500 ${expandedAboutCard === 'methodology' ? 'bg-white/40 w-10' : 'bg-black/30 group-hover:bg-white/40 group-hover:w-10'}`} />
                     <h3 className={`text-[14px] font-normal tracking-[0.04em] transition-colors duration-500 ${expandedAboutCard === 'methodology' ? 'text-white' : 'text-black group-hover:text-white'}`}>
                       R&D Methodology
@@ -1106,10 +1106,10 @@ export default function Home() {
       {/* Section 3: About Us content card */}
       <section id="companies" className="section-container">
         <div className="relative w-full h-full">
-          {/* \work label in top left corner */}
+          {/* \work label in top left corner (desktop only) */}
           <div
             className={cn(
-              "absolute left-[4vw] top-[4rem] z-30 transition-opacity duration-500",
+              "hidden md:block absolute left-[4vw] top-[4rem] z-30 transition-opacity duration-500",
               workAlexboxImmersive ? "opacity-0 pointer-events-none" : "opacity-100",
             )}
           >
@@ -1130,8 +1130,8 @@ export default function Home() {
       {/* Section 4: Team */}
       <section id="about-overview" className="section-container">
         <div className="relative w-full h-full bg-black">
-          {/* \team label in top left corner */}
-          <div className="absolute left-[4vw] top-[4rem] z-30">
+          {/* \team label in top left corner (desktop only) */}
+          <div className="hidden md:block absolute left-[4vw] top-[4rem] z-30">
             <TextSplit
               className="text-[clamp(12px,1.4vw,18px)] font-mono text-white/40 tracking-[0.1em]"
               topClassName="text-white/40"
@@ -1143,9 +1143,9 @@ export default function Home() {
             </TextSplit>
           </div>
           
-          {/* Team content - true center of viewport */}
-          <div className="absolute inset-0 flex items-center justify-center px-[4vw]">
-            <div className="w-full max-w-[1020px]">
+          {/* Team content */}
+          <div className="absolute inset-0 flex md:items-center justify-center px-0 md:px-[4vw]">
+            <div className="w-full h-full md:h-auto max-w-none md:max-w-[1020px]">
               <HoverSliderDemo />
             </div>
           </div>
@@ -1155,10 +1155,10 @@ export default function Home() {
 
       {/* Section 5: Contact/Partnership */}
       <section id="contact" className="section-container bg-white">
-        <div className="relative w-full h-full py-[4rem] px-[4vw] flex flex-col">
+        <div className="relative w-full h-full py-[2rem] md:py-[4rem] px-5 md:px-[4vw] flex flex-col justify-center md:justify-start overflow-y-auto md:overflow-hidden">
           
           {/* \contact label in top left corner */}
-          <div className="absolute left-[4vw] top-[4rem] z-30">
+          <div className="hidden md:block absolute left-[4vw] top-[4rem] z-30">
             <TextSplit
               className="text-[clamp(12px,1.4vw,18px)] font-mono text-black/30 tracking-[0.1em]"
               topClassName="text-black/30"
@@ -1170,19 +1170,18 @@ export default function Home() {
             </TextSplit>
           </div>
           
-          {/* D/S/L Stacked Letters - Bottom Right */}
-          <div className="absolute right-[3rem] bottom-[3rem] flex flex-col items-center gap-[0.5rem] z-20 md:right-[3rem] md:bottom-[3rem]">
+          {/* D/S/L Stacked Letters - Bottom Right (hidden on mobile) */}
+          <div className="hidden md:flex absolute right-[3rem] bottom-[3rem] flex-col items-center gap-[0.5rem] z-20">
             <DSLLetter letter="D" />
             <DSLLetter letter="S" />
             <DSLLetter letter="L" />
           </div>
 
-          {/* Main Content */}
-          <div className="absolute left-[4vw] top-[10rem] md:left-[4vw] md:top-[10rem] md:max-w-[35vw]">
-            <div className="max-w-[35vw] md:max-w-[35vw]">
+          {/* Main Content — centered on mobile, positioned on desktop */}
+          <div className="relative md:absolute md:left-[4vw] md:top-[10rem] md:max-w-[35vw] w-full max-w-[400px] mx-auto md:mx-0">
               
               {/* Animated Headline */}
-              <div className="relative mb-[2.5rem]">
+              <div className="relative mb-5 md:mb-[2.5rem]">
                 <ProximityGradientText
                   colors={["#3b82f6", "#ec4899", "#fbbf24", "#3b82f6"]}
                   proximityRadius={500}
@@ -1192,39 +1191,41 @@ export default function Home() {
               </div>
 
               {/* Contact Form */}
-              <form className="space-y-[1.5rem] max-w-[340px]" onSubmit={(e) => { e.preventDefault(); }}>
-                <p className="text-[14px] font-light text-black/60 leading-[1.7]">
+              <form className="space-y-3.5 md:space-y-[1.5rem]" onSubmit={(e) => { e.preventDefault(); }}>
+                <p className="text-[13px] md:text-[14px] font-light text-black/60 leading-[1.7]">
                   Tell us about your project. We respond within one business day.
                 </p>
                 <input
                   type="text"
                   placeholder="Your name"
                   required
-                  className="w-full bg-transparent border-b border-black/15 focus:border-black px-0 py-2.5 text-[14px] font-light text-black placeholder:text-black/30 focus:outline-none transition-colors duration-300"
+                  className="w-full bg-transparent border-b border-black/15 focus:border-black px-0 py-2.5 text-[16px] md:text-[14px] font-light text-black placeholder:text-black/30 focus:outline-none transition-colors duration-300"
                 />
                 <input
                   type="email"
                   placeholder="Email address"
                   required
-                  className="w-full bg-transparent border-b border-black/15 focus:border-black px-0 py-2.5 text-[14px] font-light text-black placeholder:text-black/30 focus:outline-none transition-colors duration-300"
+                  className="w-full bg-transparent border-b border-black/15 focus:border-black px-0 py-2.5 text-[16px] md:text-[14px] font-light text-black placeholder:text-black/30 focus:outline-none transition-colors duration-300"
                 />
                 <input
                   type="tel"
                   placeholder="Phone number"
-                  className="w-full bg-transparent border-b border-black/15 focus:border-black px-0 py-2.5 text-[14px] font-light text-black placeholder:text-black/30 focus:outline-none transition-colors duration-300"
+                  className="w-full bg-transparent border-b border-black/15 focus:border-black px-0 py-2.5 text-[16px] md:text-[14px] font-light text-black placeholder:text-black/30 focus:outline-none transition-colors duration-300"
                 />
                 <textarea
                   placeholder="Tell us about your project"
-                  rows={3}
-                  className="w-full bg-transparent border-b border-black/15 focus:border-black px-0 py-2.5 text-[14px] font-light text-black placeholder:text-black/30 focus:outline-none transition-colors duration-300 resize-none"
+                  rows={2}
+                  className="w-full bg-transparent border-b border-black/15 focus:border-black px-0 py-2.5 text-[16px] md:text-[14px] font-light text-black placeholder:text-black/30 focus:outline-none transition-colors duration-300 resize-none"
                 />
-                <button
-                  type="submit"
-                  className="px-10 py-3.5 bg-black text-white text-[13px] font-normal tracking-[0.08em] uppercase hover:bg-neutral-800 transition-colors duration-300"
-                >
-                  Send Message
-                </button>
-                <div className="pt-1">
+                <div className="flex items-center gap-4 pt-1">
+                  <button
+                    type="submit"
+                    className="px-10 py-3.5 bg-black text-white text-[13px] font-normal tracking-[0.08em] uppercase hover:bg-neutral-800 transition-colors duration-300"
+                  >
+                    Send Message
+                  </button>
+                </div>
+                <div>
                   <a 
                     href="mailto:hello@digitalstudiolabs.com"
                     className="text-[12px] font-light text-black/40 hover:text-black/70 transition-colors duration-300"
@@ -1234,11 +1235,25 @@ export default function Home() {
                 </div>
               </form>
 
-            </div>
+              {/* Mobile: quick contact options below form */}
+              <div className="md:hidden mt-8 pt-6 border-t border-black/[0.08]">
+                <div className="flex items-start gap-6">
+                  <div>
+                    <h4 className="text-[11px] font-medium tracking-[0.1em] uppercase text-black/50 mb-2">Email</h4>
+                    <a href="mailto:hello@digitalstudiolabs.com" className="text-[13px] font-light text-black/70">
+                      hello@digitalstudiolabs.com
+                    </a>
+                  </div>
+                  <div>
+                    <h4 className="text-[11px] font-medium tracking-[0.1em] uppercase text-black/50 mb-2">Based in</h4>
+                    <p className="text-[13px] font-light text-black/70">San Francisco, CA</p>
+                  </div>
+                </div>
+              </div>
           </div>
 
-          {/* Image Mosaic */}
-          <div className="absolute left-[45vw] top-[-8rem] bottom-0 w-[520px] z-10 overflow-hidden lg:left-[45vw] lg:w-[520px] md:left-[42vw] md:w-[460px] md:top-[-6rem] md:bottom-0 xs:hidden"
+          {/* Image Mosaic (hidden on mobile and small tablets) */}
+          <div className="hidden lg:block absolute left-[45vw] top-[-8rem] bottom-0 w-[520px] z-10 overflow-hidden"
                style={{backgroundColor: 'transparent'}}>
             <ImageMosaic className="w-full h-full" />
           </div>
@@ -1247,16 +1262,16 @@ export default function Home() {
       </section>
 
       {/* Section 6: Footer */}
-      <section id="footer" className="section-container bg-black relative overflow-hidden">
+      <section id="footer" className="section-container bg-black relative overflow-y-auto md:overflow-hidden">
 
-        <div className="relative w-full h-full py-[4rem] px-[4vw] flex flex-col">
+        <div className="relative w-full h-full py-6 md:py-[4rem] px-5 md:px-[4vw] flex flex-col">
           
           {/* D/S/L Animated Letters - Top Left */}
           <DSLAnimation />
 
           {/* Animated Welcome Section */}
           <motion.div 
-            className="mt-[6rem] mb-[4rem] text-center"
+            className="mt-12 md:mt-[6rem] mb-4 md:mb-[4rem] text-center"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -1269,7 +1284,7 @@ export default function Home() {
               transition={{ duration: 1, delay: 0.3 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-[clamp(32px,4.5vw,64px)] font-extralight leading-[1.1] text-white mb-[2rem] tracking-[0.02em] flex items-center justify-center">
+              <h2 className="text-[clamp(24px,4.5vw,64px)] font-extralight leading-[1.1] text-white mb-4 md:mb-[2rem] tracking-[0.02em] flex items-center justify-center flex-wrap">
                 <span className="mr-4">Let&apos;s Build</span>
                 <motion.span 
                   className="text-white inline-block relative min-w-[120px] text-left"
@@ -1342,7 +1357,7 @@ export default function Home() {
           <div className="max-w-[1200px] mx-auto w-full">
             
             <motion.div 
-              className="grid grid-cols-1 lg:grid-cols-12 gap-[3rem] lg:gap-[4rem] mb-[4rem]"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-[4rem] mb-6 md:mb-[4rem]"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               transition={{ duration: 0.8, staggerChildren: 0.1 }}
@@ -1396,7 +1411,7 @@ export default function Home() {
 
               {/* Navigation Grid */}
               <div className="lg:col-span-7">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-[2rem]">
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-[2rem]">
                   
                   {/* Services */}
                   <motion.div
@@ -1405,10 +1420,10 @@ export default function Home() {
                     transition={{ duration: 0.8, delay: 0.1 }}
                     viewport={{ once: true }}
                   >
-                    <h3 className="text-[14px] font-medium text-white mb-[2rem] tracking-wide uppercase">
+                    <h3 className="text-[13px] md:text-[14px] font-medium text-white mb-3 md:mb-[2rem] tracking-wide uppercase">
                       Services
                     </h3>
-                    <div className="space-y-[1.2rem]">
+                    <div className="space-y-2 md:space-y-[1.2rem]">
                       {[
                         { name: "Custom Software Development", href: "#companies" },
                         { name: "AI & Machine Learning Systems", href: "#companies" },
@@ -1419,7 +1434,7 @@ export default function Home() {
                         <motion.a 
                           key={index}
                           href={item.href} 
-                          className="block text-[14px] font-light text-white/60 hover:text-white transition-all duration-300 group"
+                          className="block text-[12px] md:text-[14px] font-light text-white/60 hover:text-white transition-all duration-300 group"
                           whileHover={{ x: 4 }}
                         >
                           <span className="flex items-center">
@@ -1438,10 +1453,10 @@ export default function Home() {
                     transition={{ duration: 0.8, delay: 0.2 }}
                     viewport={{ once: true }}
                   >
-                    <h3 className="text-[14px] font-medium text-white mb-[2rem] tracking-wide uppercase">
+                    <h3 className="text-[13px] md:text-[14px] font-medium text-white mb-3 md:mb-[2rem] tracking-wide uppercase">
                       Solutions
                     </h3>
-                    <div className="space-y-[1.2rem]">
+                    <div className="space-y-2 md:space-y-[1.2rem]">
                       {[
                         { name: "Internal Tools", href: "#companies" },
                         { name: "Customer Applications", href: "#companies" },
@@ -1452,7 +1467,7 @@ export default function Home() {
                         <motion.a 
                           key={index}
                           href={item.href} 
-                          className="block text-[14px] font-light text-white/60 hover:text-white transition-all duration-300 group"
+                          className="block text-[12px] md:text-[14px] font-light text-white/60 hover:text-white transition-all duration-300 group"
                           whileHover={{ x: 4 }}
                         >
                           <span className="flex items-center">
@@ -1471,10 +1486,10 @@ export default function Home() {
                     transition={{ duration: 0.8, delay: 0.3 }}
                     viewport={{ once: true }}
                   >
-                    <h3 className="text-[14px] font-medium text-white mb-[2rem] tracking-wide uppercase">
+                    <h3 className="text-[13px] md:text-[14px] font-medium text-white mb-3 md:mb-[2rem] tracking-wide uppercase">
                       Company
                     </h3>
-                    <div className="space-y-[1.2rem]">
+                    <div className="space-y-2 md:space-y-[1.2rem]">
                       {[
                         { name: "Our Team", href: "#about-overview" },
                         { name: "About", href: "#about" },
@@ -1484,7 +1499,7 @@ export default function Home() {
                         <motion.a 
                           key={index}
                           href={item.href} 
-                          className="block text-[14px] font-light text-white/60 hover:text-white transition-all duration-300 group"
+                          className="block text-[12px] md:text-[14px] font-light text-white/60 hover:text-white transition-all duration-300 group"
                           whileHover={{ x: 4 }}
                         >
                           <span className="flex items-center">
@@ -1503,7 +1518,7 @@ export default function Home() {
 
             {/* Contact & Social Section */}
             <motion.div 
-              className="border-t border-white/[0.08] pt-[2rem] mb-[2rem]"
+              className="border-t border-white/[0.08] pt-4 md:pt-[2rem] mb-4 md:mb-[2rem]"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}

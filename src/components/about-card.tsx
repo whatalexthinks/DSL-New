@@ -1,6 +1,7 @@
 "use client"
 
 import { useState, useRef, useEffect } from "react"
+import { motion, AnimatePresence } from "framer-motion"
 import { cn } from "@/lib/utils"
 import { isTrustedAlexboxMessage } from "@/lib/alexbox-messages"
 
@@ -11,8 +12,8 @@ const TITLE = "min-w-0 flex-1 font-medium text-black text-[11px] md:text-[12px] 
 const DESC = "mt-1.5 text-black/55 leading-[1.55] text-[10px] md:text-[11px] font-light"
 
 /**
- * Perfect mirror: left = [title → tag] with tag column aligned toward center;
- * right = [tag → title] with tag column toward center, title right-aligned.
+ * Perfect mirror: left = [title -> tag] with tag column aligned toward center;
+ * right = [tag -> title] with tag column toward center, title right-aligned.
  */
 function ServiceBlock({
   title,
@@ -51,6 +52,7 @@ function ServiceBlock({
 export function AboutCard() {
   const [loaded, setLoaded] = useState(false)
   const [immersive, setImmersive] = useState(false)
+  const [expandedService, setExpandedService] = useState<number | null>(null)
   const iframeRef = useRef<HTMLIFrameElement>(null)
 
   useEffect(() => {
@@ -147,23 +149,23 @@ export function AboutCard() {
 
       <div
         className={cn(
-          "relative z-10 min-h-full md:h-full flex flex-col pt-[4.5rem] pb-5 md:pb-5 px-[4vw] pointer-events-none transition-opacity duration-500 ease-out",
+          "relative z-10 min-h-full md:h-full flex flex-col pt-12 md:pt-[4.5rem] pb-4 md:pb-5 px-4 md:px-[4vw] pointer-events-none transition-opacity duration-500 ease-out",
           immersive ? "opacity-0" : "opacity-100",
         )}
         aria-hidden={immersive}
       >
-        <header className="shrink-0 text-center max-w-[640px] mx-auto mb-3 md:mb-4">
-          <h2 className="text-[clamp(28px,4vw,44px)] font-light text-black tracking-tight">
+        <header className="shrink-0 text-center max-w-[640px] mx-auto mb-2 md:mb-4">
+          <h2 className="text-[clamp(22px,4vw,44px)] font-light text-black tracking-tight">
             What We Build
           </h2>
-          <p className="mt-3 text-[13px] md:text-[15px] text-black/60 leading-[1.75] font-light">
+          <p className="mt-2 md:mt-3 text-[12px] md:text-[15px] text-black/60 leading-[1.65] md:leading-[1.75] font-light">
             End-to-end technical solutions, from custom applications to AI systems,
             computer vision, and workflow automation. Every engagement starts with a
             baseline and ships with measurable outcomes.
           </p>
         </header>
 
-        {/* Desktop: symmetric 3×2 flanking columns, equal outer column width */}
+        {/* Desktop: symmetric 3x2 flanking columns, equal outer column width */}
         <div className="flex-1 min-h-0 hidden md:grid md:grid-cols-[minmax(220px,1fr)_minmax(260px,44vw)_minmax(220px,1fr)] md:grid-rows-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)] md:gap-x-12 md:gap-y-0 md:items-center md:content-center">
           <div className="md:col-start-1 md:row-start-1 flex items-end justify-start min-h-[5.5rem]">
             <ServiceBlock {...leftServices[0]} side="left" />
@@ -192,27 +194,77 @@ export function AboutCard() {
           </div>
         </div>
 
-        <div className="pointer-events-none absolute left-1/2 bottom-[5.5rem] md:bottom-[6.25rem] -translate-x-1/2 z-20 w-[min(92vw,420px)] text-center">
-          <p className="text-[13px] md:text-[14px] font-medium text-black/60 tracking-[0.04em] drop-shadow-[0_1px_12px_rgba(255,255,255,0.95)] motion-safe:animate-pulse">
-            <span className="font-light not-italic">Psst — </span>
-            <span className="italic font-serif tracking-normal">poke the box</span>
-            <span className="font-light not-italic"> ✦ it won&apos;t bite</span>
+        {/* Mobile: 3D experience area + compact service list */}
+        <div className="flex-1 min-h-[20vh] md:hidden" aria-hidden />
+
+        <div className="md:hidden shrink-0 w-full max-w-[400px] mx-auto">
+          <div className="border-t border-black/[0.08]">
+            {services.map((s, i) => {
+              const isOpen = expandedService === i
+              return (
+                <div key={i} className="border-b border-black/[0.05]">
+                  <button
+                    type="button"
+                    onClick={() => setExpandedService(isOpen ? null : i)}
+                    className="w-full flex items-center justify-between py-2.5 pointer-events-auto text-left"
+                  >
+                    <span className={cn(
+                      "text-[11px] font-medium tracking-[0.02em] transition-colors duration-200",
+                      isOpen ? "text-black" : "text-black/70"
+                    )}>
+                      {s.title}
+                    </span>
+                    <span className="flex items-center gap-2 shrink-0 ml-3">
+                      <span className="text-[8px] font-light tracking-[0.15em] uppercase text-black/30">
+                        {s.tag}
+                      </span>
+                      <motion.span
+                        animate={{ rotate: isOpen ? 45 : 0 }}
+                        transition={{ duration: 0.2 }}
+                        className="text-[14px] leading-none text-black/30 font-light"
+                      >
+                        +
+                      </motion.span>
+                    </span>
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.25, ease: [0.25, 0.46, 0.45, 0.94] }}
+                        className="overflow-hidden"
+                      >
+                        <p className="text-[11px] font-light text-black/50 leading-[1.6] pb-3 pr-6">
+                          {s.desc}
+                        </p>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              )
+            })}
+          </div>
+          <p className="text-center text-[12px] font-light text-black/40 mt-3 italic pointer-events-none">
+            Tap the 3D scene above to explore
           </p>
         </div>
 
-        <div className="flex-1 min-h-[32vh] md:hidden" aria-hidden />
-
-        <div className="md:hidden grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 pt-2 border-t border-black/[0.06]">
-          {services.map((s, i) => (
-            <ServiceBlock key={s.title} {...s} side={i % 2 === 0 ? "left" : "right"} />
-          ))}
+        {/* Desktop: poke the box hint */}
+        <div className="pointer-events-none absolute left-1/2 bottom-6 md:bottom-[6.25rem] -translate-x-1/2 z-20 w-[min(92vw,420px)] text-center hidden md:block">
+          <p className="text-[14px] font-medium text-black/60 tracking-[0.04em] drop-shadow-[0_1px_12px_rgba(255,255,255,0.95)] motion-safe:animate-pulse">
+            <span className="font-light not-italic">Psst &mdash; </span>
+            <span className="italic font-serif tracking-normal">poke the box</span>
+            <span className="font-light not-italic"> &#x2726; it won&apos;t bite</span>
+          </p>
         </div>
 
-        <footer className="shrink-0 mt-auto pt-4 md:pt-5 text-center px-2">
-          <blockquote className="mx-auto max-w-[720px] font-serif italic text-[13px] md:text-[15px] leading-relaxed text-black/45 tracking-[0.02em]">
-            “The best way to predict the future is to create it.”
-            <cite className="mt-2 block not-italic font-sans text-[11px] md:text-[12px] font-light tracking-[0.12em] uppercase text-black/35">
-              — Peter Drucker
+        <footer className="shrink-0 mt-auto pt-2 md:pt-4 text-center px-2 hidden md:block">
+          <blockquote className="mx-auto max-w-[720px] font-serif italic text-[15px] leading-relaxed text-black/45 tracking-[0.02em]">
+            &ldquo;The best way to predict the future is to create it.&rdquo;
+            <cite className="mt-2 block not-italic font-sans text-[12px] font-light tracking-[0.12em] uppercase text-black/35">
+              &mdash; Peter Drucker
             </cite>
           </blockquote>
         </footer>

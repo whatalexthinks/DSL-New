@@ -10,7 +10,6 @@ interface TextStaggerHoverProps {
 }
 interface HoverSliderImageProps {
 	index: number
-	imageUrl: string
 }
 interface HoverSliderVideoProps {
 	index: number
@@ -340,10 +339,10 @@ export function HoverSliderDemo() {
 	}, [])
 
 	return (
-		<HoverSlider className="w-full h-full flex items-center justify-center p-4 md:px-10 bg-transparent text-white">
-			<div className="grid grid-cols-1 md:grid-cols-[440px_1fr] items-center gap-8 md:gap-14 max-w-[1020px] mx-auto">
-				{/* Names column */}
-				<div className="flex flex-col justify-center space-y-5 md:space-y-7 order-2 md:order-1 items-start">
+		<HoverSlider className="w-full h-full flex md:items-center justify-center p-0 md:p-4 md:px-10 bg-transparent text-white">
+			{/* ── Desktop layout: names left, image right ── */}
+			<div className="hidden md:grid md:grid-cols-[440px_1fr] items-center gap-14 max-w-[1020px] mx-auto">
+				<div className="flex flex-col justify-center space-y-7 items-start">
 					{TEAM_MEMBERS.map((member, index) => (
 						<motion.div
 							key={member.name}
@@ -354,7 +353,7 @@ export function HoverSliderDemo() {
 							<TextStaggerHover
 								index={index}
 								className={cn(
-									"text-[clamp(18px,5vw,28px)] md:text-[clamp(20px,2.4vw,32px)] font-light uppercase tracking-[0.04em] block",
+									"text-[clamp(20px,2.4vw,32px)] font-light uppercase tracking-[0.04em] block",
 									member.id === "open-role" ? "text-white/50" : "text-white"
 								)}
 								text={member.name}
@@ -363,9 +362,7 @@ export function HoverSliderDemo() {
 					))}
 				</div>
 
-				{/* Image + info column */}
-				<div className="flex flex-col order-1 md:order-2">
-					{/* Image with LinkedIn overlay */}
+				<div className="flex flex-col">
 					<div
 						className="relative touch-manipulation"
 						onPointerEnter={handleImageHoverStart}
@@ -381,11 +378,10 @@ export function HoverSliderDemo() {
 								>
 									<HoverSliderImage
 										index={index}
-										imageUrl={member.imageUrl}
 										src={member.imageUrl}
 										alt={`${member.name} - ${member.role}`}
 										className={cn(
-											"relative z-0 w-full aspect-square max-h-[420px] md:max-h-[500px] object-cover rounded-xl",
+											"relative z-0 w-full aspect-square max-h-[500px] object-cover rounded-xl",
 											member.id === "open-role" ? "grayscale opacity-70" : "",
 											member.id === "connor" ? "object-[center_15%]" : "",
 										)}
@@ -404,7 +400,7 @@ export function HoverSliderDemo() {
 											loop
 											playsInline
 											preload={isImageHovered ? "auto" : "metadata"}
-											className="aspect-square max-h-[420px] md:max-h-[500px] rounded-xl"
+											className="aspect-square max-h-[500px] rounded-xl"
 											aria-hidden
 										/>
 									) : null}
@@ -414,7 +410,6 @@ export function HoverSliderDemo() {
 							))}
 						</HoverSliderImageWrap>
 
-						{/* LinkedIn icon - floats at bottom-right of image */}
 						{TEAM_MEMBERS.map((member, index) => (
 							<HoverSliderContext.Consumer key={`li-${member.id}`}>
 								{(context) => (
@@ -438,8 +433,7 @@ export function HoverSliderDemo() {
 						))}
 					</div>
 
-					{/* Role + description + bio (always visible) */}
-					<div className="mt-3 relative min-h-[6rem] md:min-h-[8rem] overflow-visible text-center px-2">
+					<div className="mt-3 relative min-h-[8rem] overflow-visible text-center px-2">
 						{TEAM_MEMBERS.map((member, index) => (
 							<HoverSliderContext.Consumer key={member.id}>
 								{(context) => {
@@ -456,18 +450,130 @@ export function HoverSliderDemo() {
 												opacity: { duration: 0.3, ease: [0.25, 0.46, 0.45, 0.94] },
 											}}
 										>
-											<div className="text-[13px] md:text-[14px] font-normal text-white/80 tracking-[0.1em] uppercase mb-1">
+											<div className="text-[14px] font-normal text-white/80 tracking-[0.1em] uppercase mb-1">
 												{member.role}
 											</div>
 											{member.description ? (
-												<div className="text-[13px] md:text-[14px] text-white/60 font-light leading-[1.5] mb-1.5">
+												<div className="text-[14px] text-white/60 font-light leading-[1.5] mb-1.5">
 													{member.description}
 												</div>
 											) : null}
-<p className="text-[14px] md:text-[15px] text-white/60 font-light leading-[1.6] mt-2 max-w-[400px] mx-auto">
-													{member.bio}
-												</p>
+											<p className="text-[15px] text-white/60 font-light leading-[1.6] mt-2 max-w-[400px] mx-auto">
+												{member.bio}
+											</p>
 										</motion.div>
+									)
+								}}
+							</HoverSliderContext.Consumer>
+						))}
+					</div>
+				</div>
+			</div>
+
+			{/* ── Mobile layout ── */}
+			<div className="flex md:hidden flex-col w-full h-full overflow-hidden">
+				{/* Image area — takes all space above the pill bar */}
+				<div
+					className="relative flex-1 min-h-0 overflow-hidden touch-manipulation"
+					onPointerEnter={handleImageHoverStart}
+					onPointerLeave={handleImageHoverEnd}
+				>
+					<HoverSliderImageWrap className="absolute inset-0">
+						{TEAM_MEMBERS.map((member, index) => (
+							<HoverSliderContext.Consumer key={`m-${member.id}`}>
+							{(ctx) => (
+							<div
+								className="relative w-full h-full"
+								style={{ zIndex: ctx?.activeSlide === index ? 2 : 0 }}
+							>
+								<HoverSliderImage
+									index={index}
+									src={member.imageUrl}
+									alt={`${member.name} - ${member.role}`}
+									className={cn(
+										"w-full h-full object-cover object-top",
+										member.id === "open-role" ? "grayscale opacity-70" : "",
+										member.id === "connor" ? "object-[center_15%]" : "",
+									)}
+									loading="eager"
+									decoding="async"
+								/>
+								{"hoverVideoUrl" in member && member.hoverVideoUrl ? (
+									<HoverSliderVideo
+										ref={(node) => {
+											videoRefs.current[member.id] = node
+										}}
+										index={index}
+										videoUrl={member.hoverVideoUrl}
+										isVisible={isImageHovered}
+										muted
+										loop
+										playsInline
+										preload={isImageHovered ? "auto" : "metadata"}
+										className="!absolute !inset-0 !w-full !h-full object-cover"
+										aria-hidden
+									/>
+								) : null}
+							</div>
+							)}
+							</HoverSliderContext.Consumer>
+						))}
+					</HoverSliderImageWrap>
+
+					{/* Name + role overlay at bottom of image */}
+					{TEAM_MEMBERS.map((member, index) => (
+						<HoverSliderContext.Consumer key={`mo-${member.id}`}>
+							{(ctx) => (
+								<motion.div
+									className="absolute bottom-0 left-0 right-0 px-5 pb-5 pt-24 bg-gradient-to-t from-black/90 via-black/50 to-transparent z-10 pointer-events-none"
+									initial={false}
+									animate={ctx?.activeSlide === index ? { opacity: 1 } : { opacity: 0 }}
+									transition={{ duration: 0.3 }}
+								>
+									<div className="flex items-end justify-between">
+										<div>
+											<div className="text-[24px] font-light text-white tracking-[0.01em] leading-tight">
+												{member.name}
+											</div>
+											<div className="text-[11px] font-light text-white/50 tracking-[0.12em] uppercase mt-1.5">
+												{member.role}
+											</div>
+										</div>
+										<a
+											href={member.linkedIn}
+											target="_blank"
+											rel="noopener noreferrer"
+											className="w-9 h-9 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center text-white/60 pointer-events-auto shrink-0 ml-4"
+										>
+											<LinkedInIcon />
+										</a>
+									</div>
+								</motion.div>
+							)}
+						</HoverSliderContext.Consumer>
+					))}
+				</div>
+
+				{/* Pill bar — fixed at bottom */}
+				<div className="shrink-0 bg-black py-3 px-3">
+					<div className="flex items-center justify-center gap-2 overflow-x-auto scrollbar-hide">
+						{TEAM_MEMBERS.map((member, index) => (
+							<HoverSliderContext.Consumer key={`ms-${member.id}`}>
+								{(ctx) => {
+									const isActive = ctx?.activeSlide === index
+									return (
+										<button
+											type="button"
+											onClick={() => ctx?.changeSlide(index)}
+											className={cn(
+												"px-3 py-1.5 rounded-full text-[10px] tracking-[0.06em] uppercase transition-all duration-200 whitespace-nowrap pointer-events-auto",
+												isActive
+													? "bg-white text-black font-medium"
+													: "text-white/40 font-light"
+											)}
+										>
+											{member.name.split(" ")[0]}
+										</button>
 									)
 								}}
 							</HoverSliderContext.Consumer>
